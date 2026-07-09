@@ -1,28 +1,22 @@
-# NACF - Niger Africa Cyber Forum
+# 🔴 NACF — Niger Anonymous Cyber Force
 
-> Plateforme communautaire cybersecurite pour l Afrique francophone.
+Community cybersecurity platform focused on **francophone Africa**.
 
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3)
-![Author](https://img.shields.io/badge/Author-ibramoha2-CC0000?style=flat-square)
+## Project
 
-## Vision
+Static / web content for awareness and community presence.
 
-NACF est une initiative visant a creer une communaute de professionnels et etudiants
-en cybersecurite dans les pays francophones d Afrique.
-
-## Fonctionnalites prevues
-- Forum de discussion cybersecurite en francais
-- Partage de ressources et writeups CTF
-- Annuaire de professionnels africains de la cyber
-- Calendrier des evenements cyber en Afrique
-- Espace recrutement / stages
-
-## Contribuer
 ```bash
-git clone https://github.com/ibramoha2/NACF
+git clone https://github.com/Life-Is-Nothing/NACF.git
 cd NACF
-# Ouvrir index.html dans votre navigateur
+# open index.html in a browser
 ```
 
-**Auteur :** [@ibramoha2](https://github.com/ibramoha2) | Niamey, Niger
+## Related
+
+- [HARMATTAN Suite](https://github.com/Life-Is-Nothing/harmattan-suite)
+- [africa-cyber-resources](https://github.com/Life-Is-Nothing/africa-cyber-resources)
+
+## Author
+
+Mohamed Adoungouss Ibrahim · [@Life-Is-Nothing](https://github.com/Life-Is-Nothing)
