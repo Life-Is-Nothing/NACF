@@ -276,3 +276,5 @@ h1 span{background-size:220% 100%;animation:gradientMove 7s ease-in-out infinite
 .icon-tool strong{font-size:1.02rem}.icon-tool small{color:#b9cabd}
 @media(max-width:760px){.icon-grid{grid-template-columns:repeat(2,1fr)}.liquid-frame{border-radius:26px;padding:.85rem}.icon-tool{padding:1rem .65rem;border-radius:22px}.liquid-icon{width:60px;height:60px;border-radius:20px}}
 @media(max-width:420px){.icon-grid{grid-template-columns:1fr 1fr;gap:.7rem}.icon-tool strong{font-size:.92rem}}
+.aura-line{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.25;color:#fff}
+.aura-signature{color:#ffb066;font-weight:850;letter-spacing:.02em}
