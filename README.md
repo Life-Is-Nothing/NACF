@@ -35,14 +35,10 @@ d’usage autorisé.
   Certipy, Falco, DFIR-IRIS et Apache CALDERA.
 - **3 outils en évaluation** — présentés honnêtement comme veille, pas comme maîtrise.
 
-## Interfaces
+## Outils NACF
 
-| ANON227 | SAHEL SOC | Netmap |
-|---|---|---|
-| ![ANON227](assets/screenshots/anon227.webp) | ![SAHEL SOC](assets/screenshots/sahel-soc.webp) | ![Netmap](assets/screenshots/netmap.webp) |
-
-Les captures contenant des données de démonstration ou de test sont étiquetées
-comme telles sur le site. Aucune donnée client sensible n’est publiée.
+ANON227 Pro · HARMATTAN · KHAMSIN · SAHEL SENTINEL · SAHEL SOC ·
+SAHEL SPIDER · SAHEL MOON · CyberSens · Netmap
 
 ## Services
 
