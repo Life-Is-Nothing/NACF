@@ -278,3 +278,18 @@ h1 span{background-size:220% 100%;animation:gradientMove 7s ease-in-out infinite
 @media(max-width:420px){.icon-grid{grid-template-columns:1fr 1fr;gap:.7rem}.icon-tool strong{font-size:.92rem}}
 .aura-line{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.25;color:#fff}
 .aura-signature{color:#ffb066;font-weight:850;letter-spacing:.02em}
+
+/* Floating liquid-glass header frame */
+.site-header{top:14px;width:min(1240px,calc(100% - 28px));margin:14px auto 0;padding:.62rem .75rem .62rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.20);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(10,16,13,.72) 42%,rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -14px 30px rgba(0,0,0,.22),0 24px 60px rgba(0,0,0,.38);backdrop-filter:blur(22px) saturate(165%)}
+.site-header.scrolled{padding-block:.5rem;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(5,9,7,.86) 45%,rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 26px 64px rgba(0,0,0,.44)}
+.main-nav{gap:.35rem;padding:.28rem;border-radius:999px;border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.main-nav a{padding:.52rem .78rem;border-radius:999px;transition:background .25s,color .25s,transform .25s}
+.main-nav a:hover,.main-nav a:focus{background:rgba(255,255,255,.11);transform:translateY(-1px)}
+.main-nav a:not(.nav-cta)::after{display:none}
+.main-nav .nav-cta{border-color:rgba(255,176,102,.55);background:linear-gradient(145deg,rgba(255,122,26,.22),rgba(255,255,255,.06));color:#ffc38a!important}
+.nav-toggle{border-radius:999px;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.09);backdrop-filter:blur(14px)}
+@media(max-width:860px){
+  .site-header{width:calc(100% - 20px);margin-top:10px;top:10px;padding:.55rem .65rem .55rem .8rem}
+  .main-nav{top:calc(100% + 10px);left:0;right:0;padding:.65rem;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(5,9,7,.92));backdrop-filter:blur(22px) saturate(160%)}
+  .main-nav a{padding:.78rem .9rem}
+}
