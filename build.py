@@ -389,8 +389,8 @@ def page(title, description, root, body, extra_class=""):
   <link rel="canonical" href="https://life-is-nothing.github.io/NACF/">
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"NACF — Niger Anonymous Cyber Force","url":"https://life-is-nothing.github.io/NACF/","logo":"https://life-is-nothing.github.io/NACF/assets/nacf-emblem.webp","sameAs":["https://github.com/Life-Is-Nothing","https://t.me/LifIsNothing"]}}</script>
   <link rel="icon" href="{root}assets/nacf-emblem.webp">
-  <link rel="stylesheet" href="{root}assets/style.css">
-  <script src="{root}assets/app.js" defer></script>
+  <link rel="stylesheet" href="{root}assets/style.css?v=20261225-hacker">
+  <script src="{root}assets/app.js?v=20261225-hacker" defer></script>
 </head>
 <body class="{extra_class}">
   <div class="scroll-progress" aria-hidden="true"></div>
