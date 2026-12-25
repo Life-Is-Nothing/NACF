@@ -5,7 +5,7 @@ Portfolio cybersécurité de **Life-Is-Nothing** : outils créés, arsenal utili
 ## Contenu
 
 - `index.html` — page d’accueil du portfolio
-- `tools/index.html` — 21 fiches outils détaillées
+- `tools/index.html` — 33 fiches outils détaillées
 - `legal.html` — cadre légal et éthique
 - `assets/` — emblème, styles et JavaScript
 - `build.py` — générateur statique et inventaire des outils

@@ -158,6 +158,92 @@ TOOLS = [
          install="docker pull apurvsg/robin:latest\n# Préparer un .env local, puis lancer en local uniquement :\ndocker run --rm -v \"$(pwd)/.env:/app/.env\" \\\n  --add-host=host.docker.internal:host-gateway \\\n  -p 127.0.0.1:8501:8501 apurvsg/robin:latest",
          limits="Non installé et non utilisé en mission. Les appels au fournisseur LLM partent directement et peuvent contenir des requêtes sensibles. Vérifier indépendamment toute source.",
          links=[("Dépôt officiel", "https://github.com/apurvsinghgautam/robin")]),
+
+    # Professional reference tools recommended by NACF (not claimed as daily tools)
+    dict(group="reference", name="Velociraptor", version="DFIR / EDR open source", category="Réponse à incident", status="Référence recommandée", tone="service",
+         summary="Plateforme de visibilité endpoints et de chasse aux menaces : collecte ciblée, requêtes VQL, artefacts et réponse à incident à grande échelle.",
+         features=["Collecte d’artefacts Windows, Linux et macOS", "Requêtes VQL personnalisables", "Chasse aux indicateurs sur le parc", "Timeline et preuves d’investigation", "Déploiement serveur + agents"],
+         platform="Serveur Linux/Windows · agents multiplateformes",
+         install="# Télécharger le binaire officiel depuis les Releases GitHub\nchmod +x ./velociraptor-*\n./velociraptor-* gui\n# Pour un vrai déploiement : suivre le guide serveur officiel",
+         limits="Très puissant : déployer uniquement sur un parc autorisé, protéger l’accès serveur et tester les artefacts en laboratoire avant production.",
+         links=[("Documentation officielle", "https://docs.velociraptor.app/"), ("Releases", "https://github.com/Velocidex/velociraptor/releases")]),
+    dict(group="reference", name="Wazuh", version="SIEM / XDR open source", category="SOC", status="Référence recommandée", tone="service",
+         summary="Plateforme SIEM/XDR pour centraliser journaux, détecter les attaques, contrôler l’intégrité des fichiers et évaluer la conformité.",
+         features=["Agents endpoints et collecte de journaux", "Règles de détection et alertes", "File Integrity Monitoring", "Vulnérabilités et conformité", "Tableaux de bord SOC"],
+         platform="Serveur Linux · Docker/VM · agents multiplateformes",
+         install="# Installation lourde : VM ou serveur dédié, pas un petit poste\n# Suivre le guide officiel Wazuh pour Docker ou paquets Linux\n# Puis déployer les agents sur les machines autorisées",
+         limits="Consomme beaucoup de RAM et de disque. À installer sur serveur/VM dédiée, avec sauvegarde et contrôle d’accès strict.",
+         links=[("Documentation officielle", "https://documentation.wazuh.com/"), ("Dépôt officiel", "https://github.com/wazuh/wazuh")]),
+    dict(group="reference", name="Zeek", version="Analyse réseau", category="Détection réseau", status="Référence recommandée", tone="service",
+         summary="Moteur d’analyse réseau qui transforme le trafic en journaux riches : connexions, DNS, HTTP, TLS, fichiers et anomalies.",
+         features=["Journaux réseau structurés", "Analyse DNS, HTTP, TLS et fichiers", "Scripts de détection personnalisés", "Forensique réseau", "Intégration SIEM"],
+         platform="Linux · capteur réseau dédié recommandé",
+         install="# Installer depuis les paquets officiels Zeek pour ta distribution\n# Vérifier ensuite :\nzeek --version\n# Tester sur un PCAP de laboratoire avant capture réelle",
+         limits="Exige un point de capture adapté et une bonne gestion du volume de journaux. Capture uniquement avec autorisation.",
+         links=[("Documentation officielle", "https://docs.zeek.org/"), ("Site officiel", "https://zeek.org/")]),
+    dict(group="reference", name="Suricata", version="IDS / IPS", category="Détection réseau", status="Référence recommandée", tone="service",
+         summary="Système de détection et prévention d’intrusion haute performance, avec règles, alertes et extraction de métadonnées réseau.",
+         features=["Détection par signatures", "Mode IDS ou IPS", "Journaux EVE JSON", "Analyse TLS, HTTP et DNS", "Règles Emerging Threats / Suricata"],
+         platform="Linux · capteur réseau ou passerelle",
+         install="sudo apt update\nsudo apt install suricata\nsuricata --build-info\n# Configurer l’interface et les règles avant activation",
+         limits="Le mode IPS peut bloquer du trafic légitime. Commencer en IDS, régler les règles et surveiller les faux positifs.",
+         links=[("Documentation officielle", "https://docs.suricata.io/"), ("Site officiel", "https://suricata.io/")]),
+    dict(group="reference", name="Sigma", version="Règles de détection", category="Threat hunting", status="Référence recommandée", tone="service",
+         summary="Format universel de règles de détection pour journaux, convertible vers de nombreux SIEM et outils d’investigation.",
+         features=["Règles lisibles en YAML", "Conversion vers SIEM", "Bibliothèque communautaire", "Cartographie MITRE ATT&CK", "Détection portable et partageable"],
+         platform="Python · CLI · SIEM compatibles",
+         install="python3 -m venv ~/.venvs/sigma\nsource ~/.venvs/sigma/bin/activate\npython -m pip install sigma-cli\nsigma version",
+         limits="Une règle n’est utile que si les journaux contiennent les bons champs. Tester chaque règle sur des données réelles de laboratoire.",
+         links=[("Dépôt officiel", "https://github.com/SigmaHQ/sigma"), ("Documentation", "https://sigmahq.io/")]),
+    dict(group="reference", name="YARA", version="Chasse malware", category="Forensique", status="Référence recommandée", tone="service",
+         summary="Moteur de règles pour identifier fichiers et processus malveillants à partir de motifs textuels, binaires et conditions logiques.",
+         features=["Règles de détection malware", "Scan de fichiers et dossiers", "Recherche de motifs binaires", "Classification d’échantillons", "Intégration DFIR"],
+         platform="Linux, Windows, macOS",
+         install="sudo apt update\nsudo apt install yara\nyara --version",
+         limits="Manipuler les échantillons suspects uniquement en VM isolée. Une correspondance YARA doit être confirmée par analyse.",
+         links=[("Documentation officielle", "https://yara.readthedocs.io/"), ("Dépôt officiel", "https://github.com/VirusTotal/yara")]),
+    dict(group="reference", name="Volatility 3", version="Forensique mémoire", category="DFIR", status="Référence recommandée", tone="service",
+         summary="Framework d’analyse de dumps mémoire pour retrouver processus, connexions, injections, rootkits et traces d’attaque.",
+         features=["Analyse de mémoire RAM", "Processus et DLL", "Connexions réseau historiques", "Détection d’injections", "Plugins d’investigation"],
+         platform="Linux, Windows, macOS · Python",
+         install="python3 -m venv ~/.venvs/volatility3\nsource ~/.venvs/volatility3/bin/activate\npython -m pip install volatility3\nvol --help",
+         limits="Nécessite une image mémoire acquise légalement et proprement. Travailler sur copie, avec hash et chaîne de conservation.",
+         links=[("Dépôt officiel", "https://github.com/volatilityfoundation/volatility3"), ("Documentation", "https://volatility3.readthedocs.io/")]),
+    dict(group="reference", name="Autopsy", version="Forensique disque", category="DFIR", status="Référence recommandée", tone="service",
+         summary="Plateforme graphique d’investigation numérique pour images disque, fichiers supprimés, artefacts navigateur, e-mails et timelines.",
+         features=["Analyse d’images disque", "Récupération de fichiers", "Timeline d’activité", "Artefacts web et système", "Rapports d’investigation"],
+         platform="Windows, Linux, macOS",
+         install="# Télécharger l’installateur officiel Autopsy\n# Créer un cas, ajouter une image disque de laboratoire\n# Toujours analyser une copie, jamais l’original",
+         limits="Respecter la chaîne de conservation, les hashes et l’autorisation. Les résultats doivent être interprétés par un analyste.",
+         links=[("Site officiel", "https://www.autopsy.com/"), ("Documentation", "https://www.sleuthkit.org/autopsy/docs/user-docs/")]),
+    dict(group="reference", name="Nuclei", version="Scanner de vulnérabilités", category="Pentest web", status="Référence recommandée", tone="service",
+         summary="Scanner rapide basé sur des templates YAML pour vérifier expositions, mauvaises configurations et vulnérabilités connues.",
+         features=["Templates communautaires", "Scan web et réseau", "Détection CVE et expositions", "Templates personnalisés", "Sorties JSON et rapports"],
+         platform="Linux, Windows, macOS · binaire Go",
+         install="# Télécharger le binaire officiel depuis les Releases\nchmod +x ./nuclei\n./nuclei -version\n./nuclei -update-templates",
+         limits="Scanner uniquement des cibles autorisées, limiter le débit et valider manuellement chaque finding avant conclusion.",
+         links=[("Documentation officielle", "https://docs.projectdiscovery.io/tools/nuclei/overview"), ("Releases", "https://github.com/projectdiscovery/nuclei/releases")]),
+    dict(group="reference", name="ffuf", version="Fuzzing web", category="Pentest web", status="Référence recommandée", tone="service",
+         summary="Fuzzer web très rapide pour découvrir répertoires, fichiers, paramètres et hôtes virtuels dans un périmètre autorisé.",
+         features=["Découverte de chemins", "Fuzzing de paramètres", "Virtual hosts", "Filtres de réponses", "Sorties JSON/HTML"],
+         platform="Linux, Windows, macOS · Go",
+         install="sudo apt update\nsudo apt install ffuf\nffuf -V",
+         limits="Peut générer beaucoup de requêtes. Régler débit et threads, respecter le périmètre et éviter les environnements fragiles.",
+         links=[("Dépôt officiel", "https://github.com/ffuf/ffuf")]),
+    dict(group="reference", name="BloodHound", version="Chemins d’attaque AD", category="Active Directory", status="Référence recommandée", tone="service",
+         summary="Cartographie des relations Active Directory et Azure pour visualiser les chemins d’attaque vers les comptes privilégiés.",
+         features=["Graphe d’identités et permissions", "Chemins vers Domain Admin", "Analyse des ACL dangereuses", "Collecteurs SharpHound/AzureHound", "Priorisation des corrections"],
+         platform="Docker · navigateur · collecteurs AD/Azure",
+         install="# Déployer BloodHound Community Edition avec Docker Compose\n# Suivre le guide officiel, puis collecter uniquement\n# dans un domaine de laboratoire ou autorisé",
+         limits="Données d’annuaire très sensibles : protéger la base, limiter l’accès et ne collecter qu’avec autorisation écrite.",
+         links=[("Documentation officielle", "https://bloodhound.specterops.io/"), ("Dépôt officiel", "https://github.com/SpecterOps/BloodHound")]),
+    dict(group="reference", name="Atomic Red Team", version="Émulation d’attaques", category="Purple team", status="Référence recommandée", tone="service",
+         summary="Bibliothèque de tests atomiques cartographiés MITRE ATT&CK pour vérifier si les détections fonctionnent vraiment.",
+         features=["Tests par technique ATT&CK", "Validation des alertes", "Exercices purple team", "Tests reproductibles", "Amélioration continue du SOC"],
+         platform="Windows, Linux, macOS · laboratoire isolé",
+         install="# Installer Invoke-AtomicRedTeam depuis le dépôt officiel\n# Choisir un test ATT&CK, lire son code, puis l’exécuter\n# uniquement dans une VM de laboratoire isolée",
+         limits="Certains tests modifient le système ou simulent des actions malveillantes. Snapshot, isolation et autorisation obligatoires.",
+         links=[("Dépôt officiel", "https://github.com/redcanaryco/atomic-red-team"), ("Documentation", "https://atomicredteam.io/")]),
 ]
 
 NAV = """
@@ -212,12 +298,17 @@ def page(title, description, root, body, extra_class=""):
   <script src="{root}assets/app.js" defer></script>
 </head>
 <body class="{extra_class}">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   {NAV.format(root=root)}
   <main id="contenu">
 {body}
   </main>
   {FOOTER.format(root=root)}
+  <button class="back-top" type="button" aria-label="Retour en haut">↑</button>
 </body>
 </html>
 """
@@ -253,7 +344,8 @@ def tool_card(tool, detailed=False):
     else:
         detail = f'<ul class="feature-list compact">{features}</ul><a class="text-link" href="tools/index.html#{slug(tool["name"])}">Voir fonctions et installation →</a>'
     return f"""
-    <article class="tool-card" id="{slug(tool['name'])}" data-group="{tool['group']}" data-search="{escape(search_text)}">
+    <article class="tool-card reveal" id="{slug(tool['name'])}" data-group="{tool['group']}" data-search="{escape(search_text)}">
+      <div class="tool-monogram" aria-hidden="true">{escape(''.join(word[0] for word in tool['name'].replace('-', ' ').split()[:2]).upper())}</div>
       <div class="tool-top">
         <span class="category">{escape(tool['category'])}</span>
         <span class="status status-{tool['tone']}">{escape(tool['status'])}</span>
@@ -270,9 +362,11 @@ def home():
     featured_names = ["ANON227 Pro", "HARMATTAN", "SAHEL SOC", "SAHEL SPIDER", "CyberSens", "SAHEL MOON"]
     featured = "".join(tool_card(next(t for t in TOOLS if t["name"] == name)) for name in featured_names)
     arsenal = "".join(
-        f'<a class="arsenal-chip" href="tools/index.html#{slug(t["name"])}"><strong>{escape(t["name"])}</strong><span>{escape(t["category"])}</span></a>'
-        for t in TOOLS if t["group"] != "nacf"
+        f'<a class="arsenal-chip reveal" href="tools/index.html#{slug(t["name"])}"><strong>{escape(t["name"])}</strong><span>{escape(t["category"])}</span></a>'
+        for t in TOOLS if t["group"] in ("arsenal", "reference")
     )
+    marquee_names = ["ANON227", "HARMATTAN", "SAHEL SOC", "Burp Suite", "Nmap", "Wireshark", "Velociraptor", "Wazuh", "Zeek", "Suricata", "Sigma", "YARA", "Nuclei", "BloodHound"]
+    marquee = "".join(f"<span>{escape(name)}</span>" for name in marquee_names * 2)
     body = f"""
     <section class="hero">
       <div class="hero-copy">
@@ -288,18 +382,30 @@ def home():
           <li>Conçu pour machines légères</li>
           <li>Français d’abord</li>
         </ul>
+        <div class="terminal-card" aria-label="Terminal NACF">
+          <div class="terminal-bar"><span></span><span></span><span></span><strong>nacf@niamey: ~/arsenal</strong></div>
+          <p><span class="prompt">$</span> <span class="typed" data-typed="protéger · détecter · répondre"></span><span class="caret"></span></p>
+          <p class="terminal-ok">[OK] 33 fiches outils · cadre autorisé · français d’abord</p>
+        </div>
       </div>
       <div class="hero-emblem">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <span class="float-chip chip-one">SOC</span>
+        <span class="float-chip chip-two">DFIR</span>
+        <span class="float-chip chip-three">OSINT</span>
         <img src="assets/nacf-emblem.jpg" alt="Emblème Niger Anonymous Cyber Force" width="900" height="900">
         <p>PROTÉGER · DÉTECTER · RÉPONDRE</p>
       </div>
     </section>
 
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}</div></div>
+
     <section class="stats" aria-label="Chiffres du portfolio">
-      <div><strong>9</strong><span>projets NACF</span></div>
-      <div><strong>9</strong><span>outils actifs utilisés</span></div>
-      <div><strong>3</strong><span>outils en évaluation</span></div>
-      <div><strong>1</strong><span>téléchargement public</span></div>
+      <div><strong data-count="9">0</strong><span>projets NACF</span></div>
+      <div><strong data-count="33">0</strong><span>fiches outils détaillées</span></div>
+      <div><strong data-count="12">0</strong><span>références professionnelles</span></div>
+      <div><strong data-count="1">0</strong><span>téléchargement public</span></div>
     </section>
 
     <section class="section warning">
@@ -317,14 +423,14 @@ def home():
         <p>Chaque projet répond à un besoin concret : voir le réseau, détecter les attaques, protéger la vie privée, sensibiliser les utilisateurs et produire des rapports exploitables.</p>
       </div>
       <div class="tool-grid">{featured}</div>
-      <p class="section-action"><a class="button button-ghost" href="tools/index.html">Voir les 21 outils détaillés</a></p>
+      <p class="section-action"><a class="button button-ghost" href="tools/index.html">Voir les 33 outils détaillés</a></p>
     </section>
 
     <section class="section arsenal-section">
       <div class="section-heading">
-        <p class="eyebrow">// ARSENAL UTILISÉ</p>
-        <h2>Les outils du quotidien et ceux en évaluation</h2>
-        <p>Burp Suite, Nmap, Wireshark, Tor, Cowrie, durcissement Linux, agents de code et OSINT défensif — avec leur rôle réel, leur installation et leurs limites.</p>
+        <p class="eyebrow">// ARSENAL + RÉFÉRENCES PRO</p>
+        <h2>Les meilleurs outils, sans les présenter faussement comme maîtrisés</h2>
+        <p>Arsenal réellement utilisé, plus une sélection professionnelle de référence : Velociraptor, Wazuh, Zeek, Suricata, Sigma, YARA, Volatility, Autopsy, Nuclei, ffuf, BloodHound et Atomic Red Team.</p>
       </div>
       <div class="arsenal-grid">{arsenal}</div>
     </section>
@@ -355,6 +461,7 @@ def tools_page():
     groups = [
         ("nacf", "Outils créés par NACF", "Projets conçus pour l’audit, la détection, la confidentialité et la sensibilisation. Seul ANON227 est actuellement téléchargeable publiquement ; les autres sont présentés honnêtement selon leur état."),
         ("arsenal", "Arsenal utilisé", "Outils tiers réellement utilisés dans le travail quotidien, le laboratoire et le durcissement."),
+        ("reference", "Références professionnelles recommandées", "Les meilleurs outils open source à connaître et à maîtriser progressivement. Ils sont recommandés par NACF, sans être faussement présentés comme outils du quotidien."),
         ("evaluation", "Veille et évaluation", "Outils en essai ou étudiés. Ils ne sont pas présentés comme maîtrisés ni utilisés en mission."),
     ]
     sections = ""
@@ -373,7 +480,7 @@ def tools_page():
     <section class="page-hero">
       <p class="eyebrow">// ARSENAL NACF</p>
       <h1>Outils, fonctionnalités<br>et installation</h1>
-      <p>21 outils détaillés : 9 créations NACF, 9 outils actifs utilisés et 3 outils en évaluation. Chaque fiche indique ce que l’outil fait, comment l’installer ou le lancer, et ce qu’il ne faut pas en attendre.</p>
+      <p>33 outils détaillés : 9 créations NACF, 9 outils actifs utilisés, 12 références professionnelles recommandées et 3 outils en évaluation. Chaque fiche indique ce que l’outil fait, comment l’installer ou le lancer, et ce qu’il ne faut pas en attendre.</p>
       <div class="tool-toolbar">
         <label class="search-box">
           <span>Rechercher un outil</span>
@@ -383,6 +490,7 @@ def tools_page():
           <button type="button" class="filter active" data-filter="all">Tous</button>
           <button type="button" class="filter" data-filter="nacf">Créations NACF</button>
           <button type="button" class="filter" data-filter="arsenal">Arsenal utilisé</button>
+          <button type="button" class="filter" data-filter="reference">Références pro</button>
           <button type="button" class="filter" data-filter="evaluation">Évaluation</button>
         </div>
         <p id="tool-count" class="tool-count" aria-live="polite"></p>
@@ -440,7 +548,7 @@ Portfolio cybersécurité de **Life-Is-Nothing** : outils créés, arsenal utili
 ## Contenu
 
 - `index.html` — page d’accueil du portfolio
-- `tools/index.html` — 21 fiches outils détaillées
+- `tools/index.html` — 33 fiches outils détaillées
 - `legal.html` — cadre légal et éthique
 - `assets/` — emblème, styles et JavaScript
 - `build.py` — générateur statique et inventaire des outils

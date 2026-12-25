@@ -69,4 +69,89 @@
     });
   });
   applyFilters();
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (location.hash) {
+    document.documentElement.style.scrollBehavior = "auto";
+    requestAnimationFrame(() => document.querySelector(location.hash)?.classList.add("visible"));
+  }
+  const header = document.querySelector(".site-header");
+  const progress = document.querySelector(".scroll-progress");
+  const backTop = document.querySelector(".back-top");
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const ratio = max > 0 ? scrollY / max : 0;
+    if (progress) progress.style.width = `${ratio * 100}%`;
+    header?.classList.toggle("scrolled", scrollY > 24);
+    backTop?.classList.toggle("show", scrollY > 650);
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  backTop?.addEventListener("click", () => scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
+
+  const glow = document.querySelector(".cursor-glow");
+  if (glow && matchMedia("(pointer: fine)").matches && !reducedMotion) {
+    addEventListener("pointermove", (event) => {
+      glow.style.left = `${event.clientX}px`;
+      glow.style.top = `${event.clientY}px`;
+    }, { passive: true });
+  }
+
+  const revealItems = document.querySelectorAll(".reveal, .section-heading, .warning, .principles article, .legal-grid article");
+  revealItems.forEach((item) => item.classList.add("reveal"));
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("visible"));
+  }
+
+  document.querySelectorAll("[data-count]").forEach((counter) => {
+    const target = Number(counter.dataset.count);
+    if (reducedMotion) { counter.textContent = target; return; }
+    const start = performance.now();
+    const duration = 1300;
+    function tick(now) {
+      const ratio = Math.min((now - start) / duration, 1);
+      counter.textContent = Math.round(target * (1 - Math.pow(1 - ratio, 3)));
+      if (ratio < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+
+  const typed = document.querySelector("[data-typed]");
+  if (typed) {
+    const text = typed.dataset.typed;
+    if (reducedMotion) typed.textContent = text;
+    else {
+      let index = 0;
+      const timer = setInterval(() => {
+        typed.textContent = text.slice(0, ++index);
+        if (index >= text.length) clearInterval(timer);
+      }, 58);
+    }
+  }
+
+  if (matchMedia("(pointer: fine)").matches && !reducedMotion) {
+    document.querySelectorAll(".tool-card, .arsenal-chip").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+        const rotateX = ((y / rect.height) - .5) * -3.2;
+        const rotateY = ((x / rect.width) - .5) * 3.2;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+  }
 })();
