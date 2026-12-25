@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://life-is-nothing.github.io/NACF/sitemap.xml

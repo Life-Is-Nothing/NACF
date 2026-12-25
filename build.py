@@ -257,6 +257,7 @@ NAV = """
     <a href="{root}index.html">Accueil</a>
     <a href="{root}tools/index.html">Outils</a>
     <a href="{root}index.html#projets">Projets</a>
+    <a href="{root}index.html#services">Services</a>
     <a href="{root}index.html#apropos">À propos</a>
     <a href="{root}legal.html">Cadre légal</a>
     <a class="nav-cta" href="https://github.com/Life-Is-Nothing" target="_blank" rel="noopener">GitHub</a>
@@ -292,7 +293,16 @@ def page(title, description, root, body, extra_class=""):
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="{root}assets/nacf-emblem.jpg">
+  <meta property="og:url" content="https://life-is-nothing.github.io/NACF/">
+  <meta property="og:image" content="https://life-is-nothing.github.io/NACF/assets/og-nacf.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{escape(title)}">
+  <meta name="twitter:description" content="{escape(description)}">
+  <meta name="twitter:image" content="https://life-is-nothing.github.io/NACF/assets/og-nacf.jpg">
+  <link rel="canonical" href="https://life-is-nothing.github.io/NACF/">
+  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"NACF — Niger Anonymous Cyber Force","url":"https://life-is-nothing.github.io/NACF/","logo":"https://life-is-nothing.github.io/NACF/assets/nacf-emblem.jpg","sameAs":["https://github.com/Life-Is-Nothing","https://t.me/LifIsNothing"]}}</script>
   <link rel="icon" href="{root}assets/nacf-emblem.jpg">
   <link rel="stylesheet" href="{root}assets/style.css">
   <script src="{root}assets/app.js" defer></script>
@@ -426,6 +436,41 @@ def home():
       <p class="section-action"><a class="button button-ghost" href="tools/index.html">Voir les 33 outils détaillés</a></p>
     </section>
 
+
+    <section class="section gallery-section" id="captures">
+      <div class="section-heading">
+        <p class="eyebrow">// INTERFACES DES PROJETS</p>
+        <h2>Voir les outils, pas seulement les promesses</h2>
+        <p>Captures d’interface des projets NACF. Quand des données client ou sensibles ne doivent pas être publiées, la capture est explicitement étiquetée démonstration ou test.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="shot-card reveal"><a href="assets/screenshots/anon227.jpg"><img src="assets/screenshots/anon227.jpg" alt="Interface ANON227 avec globe du circuit Tor" loading="lazy"></a><figcaption><strong>ANON227 Pro</strong><span>Aperçu d’interface v1.3 · données d’exemple</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/harmattan.jpg"><img src="assets/screenshots/harmattan.jpg" alt="Sommaire du rapport Harmattan" loading="lazy"></a><figcaption><strong>HARMATTAN</strong><span>Rapport d’audit · capture de démonstration</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-soc.jpg"><img src="assets/screenshots/sahel-soc.jpg" alt="Tableau de bord SAHEL SOC" loading="lazy"></a><figcaption><strong>SAHEL SOC</strong><span>Supervision défensive · données de test</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-spider.jpg"><img src="assets/screenshots/sahel-spider.jpg" alt="Tableau de bord SAHEL SPIDER" loading="lazy"></a><figcaption><strong>SAHEL SPIDER</strong><span>Reconnaissance autorisée · démonstration étiquetée</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-moon.jpg"><img src="assets/screenshots/sahel-moon.jpg" alt="Tableau de bord SAHEL MOON" loading="lazy"></a><figcaption><strong>SAHEL MOON</strong><span>Audit web par agents · démonstration étiquetée</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/netmap.jpg"><img src="assets/screenshots/netmap.jpg" alt="Topologie réseau réelle dans Netmap" loading="lazy"></a><figcaption><strong>Netmap</strong><span>Capture réelle du réseau local · 13 décembre 2026</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="section-heading">
+        <p class="eyebrow">// SERVICES NACF</p>
+        <h2>Protéger les organisations du terrain</h2>
+        <p>Interventions cadrées, autorisation écrite, périmètre défini et rapport exploitable. Aucun test sur un système tiers sans accord du propriétaire.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card reveal"><span>01</span><h3>Audit réseau autorisé</h3><p>Cartographie du réseau local, services exposés, risques prioritaires et plan de correction adapté aux petites machines.</p></article>
+        <article class="service-card reveal"><span>02</span><h3>Sensibilisation PME &amp; ONG</h3><p>Phishing, mots de passe, Mobile Money, sauvegarde et réflexes d’incident, en français simple et exemples locaux.</p></article>
+        <article class="service-card reveal"><span>03</span><h3>Formation cybersécurité</h3><p>Termux, Linux, réseau, OSINT défensif et bases du SOC pour étudiants et équipes techniques.</p></article>
+        <article class="service-card reveal"><span>04</span><h3>Durcissement &amp; détection</h3><p>SSH, pare-feu, Fail2Ban, honeypot, journalisation et première supervision défensive légère.</p></article>
+      </div>
+      <div class="contact-panel reveal">
+        <div><h3>Un audit, une formation ou une démonstration ?</h3><p>Écris le besoin, le périmètre et la ville. Réponse avec les prochaines étapes et les limites honnêtes.</p></div>
+        <div class="hero-actions"><a class="button button-primary" href="https://t.me/LifIsNothing" target="_blank" rel="noopener">Contacter sur Telegram</a><a class="button button-ghost" href="https://github.com/Life-Is-Nothing" target="_blank" rel="noopener">Voir GitHub</a></div>
+      </div>
+    </section>
+
     <section class="section arsenal-section">
       <div class="section-heading">
         <p class="eyebrow">// ARSENAL + RÉFÉRENCES PRO</p>
@@ -541,17 +586,56 @@ def not_found():
     return page("Page introuvable — NACF", "Page introuvable sur le portfolio NACF.", "", body)
 
 def readme():
-    return """# NACF — Niger Anonymous Cyber Force
+    return """<p align="center"><img src="assets/nacf-banner.jpg" alt="NACF — Niger Anonymous Cyber Force" width="100%"></p>
 
-Portfolio cybersécurité de **Life-Is-Nothing** : outils créés, arsenal utilisé, fonctionnalités, installation et cadre d’usage autorisé.
+<h1 align="center">NACF — Niger Anonymous Cyber Force</h1>
+
+<p align="center"><strong>Protéger · Détecter · Répondre</strong></p>
+
+<p align="center">
+  <a href="https://life-is-nothing.github.io/NACF/"><img alt="Site NACF" src="https://img.shields.io/badge/Site-NACF-ff7a1a?style=for-the-badge"></a>
+  <a href="https://life-is-nothing.github.io/NACF/tools/"><img alt="33 outils" src="https://img.shields.io/badge/Outils-33_fiches-16a34a?style=for-the-badge"></a>
+  <a href="https://github.com/Life-Is-Nothing/ANON227/releases/tag/v1.3.8"><img alt="ANON227" src="https://img.shields.io/badge/ANON227-v1.3.8-7c3aed?style=for-the-badge"></a>
+  <img alt="Français" src="https://img.shields.io/badge/Langue-Fran%C3%A7ais-0ea5e9?style=for-the-badge">
+</p>
+
+Portfolio cybersécurité de **Life-Is-Nothing** : outils créés au Niger, arsenal
+utilisé, références professionnelles, fonctionnalités, installation et cadre
+d’usage autorisé.
+
+## Accès rapide
+
+- **Site :** https://life-is-nothing.github.io/NACF/
+- **Arsenal :** https://life-is-nothing.github.io/NACF/tools/
+- **Cadre légal :** https://life-is-nothing.github.io/NACF/legal.html
+- **ANON227 :** https://github.com/Life-Is-Nothing/ANON227
+- **Telegram :** https://t.me/LifIsNothing
 
 ## Contenu
 
-- `index.html` — page d’accueil du portfolio
-- `tools/index.html` — 33 fiches outils détaillées
-- `legal.html` — cadre légal et éthique
-- `assets/` — emblème, styles et JavaScript
-- `build.py` — générateur statique et inventaire des outils
+- **9 projets NACF** — ANON227, Harmattan, KHAMSIN, SAHEL SENTINEL, SAHEL SOC,
+  SAHEL SPIDER, SAHEL MOON, CyberSens et Netmap.
+- **9 outils actifs utilisés** — Burp Suite, Nmap, Wireshark, Tor, Cowrie, UFW,
+  Fail2Ban, OpenCode et Agentic Bug Hunter.
+- **12 références professionnelles** — Velociraptor, Wazuh, Zeek, Suricata,
+  Sigma, YARA, Volatility 3, Autopsy, Nuclei, ffuf, BloodHound et Atomic Red Team.
+- **3 outils en évaluation** — présentés honnêtement comme veille, pas comme maîtrise.
+
+## Interfaces
+
+| ANON227 | SAHEL SOC | Netmap |
+|---|---|---|
+| ![ANON227](assets/screenshots/anon227.jpg) | ![SAHEL SOC](assets/screenshots/sahel-soc.jpg) | ![Netmap](assets/screenshots/netmap.jpg) |
+
+Les captures contenant des données de démonstration ou de test sont étiquetées
+comme telles sur le site. Aucune donnée client sensible n’est publiée.
+
+## Services
+
+- Audit réseau local explicitement autorisé
+- Sensibilisation cybersécurité PME et ONG
+- Formation Termux, Linux, réseau et OSINT défensif
+- Durcissement SSH, pare-feu, honeypot et détection légère
 
 ## Générer le site
 
@@ -564,12 +648,14 @@ python3 build.py
 Éducation, recherche, défense et tests explicitement autorisés uniquement.
 Ne jamais utiliser ces outils contre un système, un réseau, un domaine ou une
 personne sans autorisation écrite.
+"""
 
-## Liens
-
-- GitHub : https://github.com/Life-Is-Nothing
-- ANON227 : https://github.com/Life-Is-Nothing/ANON227
-- Telegram : https://t.me/LifIsNothing
+SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://life-is-nothing.github.io/NACF/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://life-is-nothing.github.io/NACF/tools/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://life-is-nothing.github.io/NACF/legal.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>
 """
 
 def main():
@@ -579,6 +665,8 @@ def main():
     (ROOT / "legal.html").write_text(legal_page(), encoding="utf-8")
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8")
+    (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://life-is-nothing.github.io/NACF/sitemap.xml\n", encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(SITEMAP, encoding="utf-8")
     print(f"Generated NACF portfolio with {len(TOOLS)} tools in {ROOT}")
 
 if __name__ == "__main__":
