@@ -155,3 +155,36 @@
     });
   }
 })();
+
+(() => {
+  const hero = document.querySelector(".hero");
+  if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = document.createElement("canvas");
+  canvas.className = "matrix-rain";
+  canvas.setAttribute("aria-hidden", "true");
+  hero.prepend(canvas);
+  const ctx = canvas.getContext("2d");
+  const chars = "01<>/\\{}[]#$%&*+=?NACF";
+  let columns = [], raf = 0, last = 0;
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    canvas.width = Math.floor(rect.width);
+    canvas.height = Math.floor(rect.height);
+    columns = Array.from({length: Math.ceil(canvas.width / 22)}, () => Math.random() * -40);
+  }
+  function draw(now) {
+    raf = requestAnimationFrame(draw);
+    if (now - last < 66 || document.hidden) return;
+    last = now;
+    ctx.fillStyle = "rgba(3,8,5,.16)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "15px ui-monospace, monospace";
+    columns.forEach((y, i) => {
+      const ch = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillStyle = Math.random() > .92 ? "#ffb066" : "#22ff88";
+      ctx.fillText(ch, i * 22, y * 22);
+      columns[i] = y * 22 > canvas.height && Math.random() > .975 ? 0 : y + 1;
+    });
+  }
+  resize(); addEventListener("resize", resize, {passive:true}); raf = requestAnimationFrame(draw);
+})();

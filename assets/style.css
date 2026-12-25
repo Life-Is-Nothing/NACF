@@ -293,3 +293,25 @@ h1 span{background-size:220% 100%;animation:gradientMove 7s ease-in-out infinite
   .main-nav{top:calc(100% + 10px);left:0;right:0;padding:.65rem;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(5,9,7,.92));backdrop-filter:blur(22px) saturate(160%)}
   .main-nav a{padding:.78rem .9rem}
 }
+
+/* Hacker mode */
+body{background:radial-gradient(circle at 12% 0,rgba(34,255,136,.14),transparent 32%),radial-gradient(circle at 88% 12%,rgba(255,122,26,.16),transparent 34%),linear-gradient(rgba(34,255,136,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(34,255,136,.035) 1px,transparent 1px),#020604;background-size:auto,auto,42px 42px,42px 42px,auto}
+body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);mix-blend-mode:overlay}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.matrix-rain{position:absolute;inset:0;z-index:-2;width:100%;height:100%;opacity:.34;mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.hero::after{content:"root@nacf:~# ./proteger --detecter --repondre";position:absolute;left:clamp(1rem,6vw,6rem);bottom:1.2rem;z-index:-1;color:rgba(34,255,136,.42);font:700 .78rem ui-monospace,monospace;letter-spacing:.08em}
+.eyebrow{font-family:ui-monospace,monospace;color:#22ff88;text-shadow:0 0 18px rgba(34,255,136,.55)}
+h1{text-shadow:0 0 34px rgba(34,255,136,.20)}
+h1 span{background:linear-gradient(90deg,#22ff88,#b6ffce,#ff7a1a,#22d3ee,#22ff88);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+.hero-lead{color:#d7ffe4}
+.button{border-radius:12px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.button-primary{background:linear-gradient(90deg,#16c964,#22ff88);color:#021208;box-shadow:0 0 28px rgba(34,255,136,.34)}
+.button-ghost{border-color:rgba(34,255,136,.45);color:#b6ffce;background:rgba(34,255,136,.06)}
+.terminal-card{border-color:rgba(34,255,136,.42);background:rgba(0,12,5,.78);box-shadow:0 0 0 1px rgba(34,255,136,.10),0 24px 70px rgba(0,0,0,.48),0 0 42px rgba(34,255,136,.12)}
+.tool-card,.service-card,.arsenal-chip,.principles article,.legal-grid article{border-color:rgba(34,255,136,.18)}
+.tool-card:hover,.service-card:hover,.arsenal-chip:hover{border-color:rgba(34,255,136,.58);box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 34px rgba(34,255,136,.14)}
+.tool-monogram,.liquid-icon{color:#baffd2;text-shadow:0 0 16px rgba(34,255,136,.75)}
+.section-heading h2,.page-hero h1{text-shadow:0 0 26px rgba(34,255,136,.16)}
+.stats strong{color:#22ff88;text-shadow:0 0 22px rgba(34,255,136,.45)}
+.marquee{border-color:rgba(34,255,136,.28);color:#7dffb0}
+@media(max-width:760px){.matrix-rain{opacity:.22}.hero::after{display:none}body::after{opacity:.55}}
