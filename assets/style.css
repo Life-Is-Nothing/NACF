@@ -315,3 +315,12 @@ h1 span{background:linear-gradient(90deg,#22ff88,#b6ffce,#ff7a1a,#22d3ee,#22ff88
 .stats strong{color:#22ff88;text-shadow:0 0 22px rgba(34,255,136,.45)}
 .marquee{border-color:rgba(34,255,136,.28);color:#7dffb0}
 @media(max-width:760px){.matrix-rain{opacity:.22}.hero::after{display:none}body::after{opacity:.55}}
+
+/* Collapsible tool fiches */
+.tool-fold>summary{list-style:none;cursor:pointer}
+.tool-fold>summary::-webkit-details-marker{display:none}
+.fold-hint{display:inline-block;margin-top:.9rem;color:#22ff88;font-weight:800;font-size:.9rem}
+.fold-hint::after{content:" ▾"}
+.tool-fold[open] .fold-hint::after{content:" ▴"}
+.tool-fold[open] .fold-hint{opacity:.75}
+.tool-card-fold .tool-detail{margin-top:1.2rem}

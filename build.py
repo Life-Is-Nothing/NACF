@@ -18,56 +18,56 @@ TOOLS = [
          summary="Suite locale de reconnaissance et d’audit pour réseaux autorisés, pensée pour les petites structures et les environnements à ressources limitées.",
          features=["Découverte ARP et profils Nmap", "Topologie interactive et score de surface d’attaque", "Corrélation CVE et détection des changements", "Capture de trafic, exports PCAP/CSV", "Rapports HTML, PDF et DOCX avec logos NACF/client importables"],
          platform="Linux · Python/Flask · interface locale 127.0.0.1:8088",
-         install="python3 -m venv venv\nvenv/bin/pip install -r requirements.txt\n./harmattan.sh\n# Ouvrir http://127.0.0.1:8088/login",
+         install="Accès sur demande — aucun paquet public téléchargeable pour le moment.",
          limits="Autorisation écrite obligatoire. Certaines fonctions exigent des privilèges réseau. Ne jamais exposer l’interface sur Internet et changer immédiatement le mot de passe initial.",
          links=[]),
     dict(group="nacf", name="KHAMSIN", version="v1.0", category="Audit réseau", status="Prototype en validation", tone="prototype",
          summary="Successeur expérimental d’Harmattan pour la reconnaissance réseau locale et la visualisation des hôtes.",
          features=["Scan ARP avec Scapy et persistance des hôtes", "Scans Nmap et file de tâches asynchrone", "Progression en direct", "Exports CSV, XLSX, DOCX et PDF", "Rôles, CSRF, CSP et limitation de débit"],
          platform="Linux · interface locale 127.0.0.1:8089",
-         install="# Installation publique en cours de stabilisation.\n# Aucun paquet public validé pour le moment.",
+         install="Accès sur demande — aucun paquet public téléchargeable pour le moment.",
          limits="Prototype non présenté comme téléchargeable. Usage local et autorisé uniquement ; la procédure d’installation doit encore être corrigée et testée de bout en bout.",
          links=[]),
     dict(group="nacf", name="SAHEL SENTINEL", version="v1.4.8", category="Détection", status="Projet NACF — présentation", tone="project",
          summary="Plateforme légère de détection, d’audit et de réponse aux incidents pour PME et ONG d’Afrique de l’Ouest.",
          features=["Inventaire du réseau local /24", "Alertes cartographiées MITRE ATT&CK", "Corrélation CVE, CVSS, EPSS et KEV", "Leurres SSH/Telnet basse interaction", "Playbooks, sauvegarde chiffrée et rapports PDF/HTML/CSV/JSON"],
          platform="Python 3, bibliothèque standard · interface locale 127.0.0.1:8090",
-         install="cd sahel-sentinel\n./sentinel.sh\n# Ou : python3 sentinel.py\n# Ouvrir http://127.0.0.1:8090",
+         install="Accès sur demande — aucun paquet public téléchargeable pour le moment.",
          limits="Découverte limitée au réseau local /24. Les estimations et indications de conformité ne remplacent pas un audit certifié. Autorisation écrite requise.",
          links=[]),
     dict(group="nacf", name="SAHEL SOC", version="v1.3.1", category="SOC", status="Projet NACF — présentation", tone="project",
          summary="Centre d’opérations de sécurité local alimenté par Cowrie, Harmattan, SENTINEL et les journaux du système.",
          features=["Incidents et sessions Cowrie regroupées", "Cartes géographiques réelles Natural Earth", "Règles Sigma en français et corrélation MITRE", "Playbooks avec approbation humaine", "Rôles, 2FA TOTP, sauvegardes chiffrées et rapports"],
          platform="Python 3 · SQLite locale · interface 127.0.0.1:8091",
-         install="./soc.sh\n# Ouvrir http://127.0.0.1:8091",
+         install="Accès sur demande — aucun paquet public téléchargeable pour le moment.",
          limits="Ce n’est pas un EDR. L’agent lit des journaux locaux et ne scanne pas le réseau. Aucune action système n’est automatique sans approbation.",
          links=[]),
     dict(group="nacf", name="SAHEL SPIDER", version="v1.0.0", category="Reconnaissance", status="Projet NACF — présentation", tone="project",
          summary="Reconnaissance de domaines en français, adaptée au Niger et à l’Afrique de l’Ouest.",
          features=["38 modules de reconnaissance", "Phishing Mobile Money et typosquatting", "Usurpation de marque et surveillance", "Score transparent et cartes réelles", "Historique, comparaison, rapports PDF/JSON et résumé en haoussa"],
          platform="Linux / Python · interface locale 127.0.0.1:8092 · CLI",
-         install="python3 -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\n./sahel-spider.sh\n# Ouvrir http://127.0.0.1:8092",
+         install="Accès sur demande — aucun paquet public téléchargeable pour le moment.",
          limits="Domaines autorisés par écrit uniquement. La géolocalisation IP reste approximative et un CDN peut masquer l’origine. Basé sur KUMO de karim852 — licence MIT.",
          links=[]),
     dict(group="nacf", name="SAHEL MOON", version="v1.0.0", category="Pentest web", status="Projet NACF — présentation", tone="project",
          summary="Pentest web léger et non destructif, assisté par agents et IA locale optionnelle.",
          features=["Reconnaissance web, en-têtes, cookies et CORS", "TLS, endpoints sensibles, API, GraphQL et Swagger", "Secrets JavaScript masqués et technologies CMS", "Surface phishing Mobile Money", "Graphe de chemins d’attaque et rapports PDF/JSON/Markdown"],
          platform="Ubuntu/Linux léger · Python · interface locale 127.0.0.1:8093",
-         install="unzip SAHEL-MOON-v1.0.0.zip -d ~/sahel-moon\ncd ~/sahel-moon\n./sahel-moon.sh\n# Ouvrir http://127.0.0.1:8093",
+         install="Accès sur demande — aucun paquet public téléchargeable pour le moment.",
          limits="Laboratoire local ou cible autorisée par écrit uniquement. Pas d’exploit destructeur, de persistance ni d’extraction de données.",
          links=[]),
     dict(group="nacf", name="CyberSens", version="SaaS en développement", category="Sensibilisation", status="Service NACF — démo sur demande", tone="service",
          summary="Sensibilisation des employés de PME et d’ONG par simulations contrôlées et formations adaptées au contexte africain.",
          features=["Scénarios e-mail et WhatsApp", "Phishing et arnaques Mobile Money", "Double approbation avant campagne", "Page de formation après interaction", "Suivi des résultats et rapports PDF"],
          platform="Service web/SaaS · démonstration contrôlée",
-         install="# Service hébergé : aucune installation publique.\n# Démonstration uniquement sur demande et périmètre écrit.",
+         install="Accès sur demande — aucun paquet public téléchargeable pour le moment.",
          limits="Aucun envoi réel sans autorisation écrite, périmètre défini et double approbation. CyberSens ne collecte jamais de mots de passe.",
          links=[]),
     dict(group="nacf", name="Netmap", version="2.0.0", category="Cartographie", status="Prototype en validation", tone="prototype",
          summary="Observatoire et cartographie de réseau local avec interface web temps réel.",
          features=["Découverte et empreinte des appareils", "Scans de ports par profils", "Empreinte web/TLS et corrélation CVE", "Score de risque, topologie et historique", "Exports HTML, CSV, Markdown et JSON"],
          platform="Python ≥ 3.10 · interface locale 127.0.0.1:8471",
-         install="python3 -m pip install .\n./netmap serve\n# Variante capture/ARP : python3 -m pip install .[full]",
+         install="Accès sur demande — aucun paquet public téléchargeable pour le moment.",
          limits="Prototype en revalidation avec données réelles. Autorisation écrite obligatoire ; certaines fonctions demandent des privilèges élevés.",
          links=[]),
 
@@ -320,14 +320,14 @@ TOOLS = [
          features=["Dossiers d’incident", "Chronologie partagée", "IOC et preuves", "Tâches d’investigation", "Rapports collaboratifs"],
          platform="Serveur Docker · réseau privé",
          install="# Déployer DFIR-IRIS avec Docker Compose officiel\n# Héberger sur serveur privé avec sauvegardes",
-         limits="Trop lourd pour un PC de 3,6 Go RAM en usage confortable. Sauvegardes, accès privé et vérification de version obligatoires.",
+         limits="Configuration minimale recommandée : 4 vCPU, 8 Go RAM (16 Go conseillés), 50 Go SSD. Sauvegardes, accès privé et vérification de version obligatoires.",
          links=[("Dépôt officiel", "https://github.com/dfir-iris/iris-web")]),
     dict(group="reference", name="Apache CALDERA", version="Purple team", category="Émulation d’adversaire", status="Référence recommandée", tone="service",
          summary="Émulation d’adversaire et exercices purple team scénarisés, cartographiés MITRE ATT&CK.",
          features=["Opérations scénarisées", "Techniques MITRE ATT&CK", "Validation des détections", "Exercices purple team", "Rapports d’opération"],
          platform="Laboratoire isolé · 8 Go RAM recommandés",
          install="# Installer Apache CALDERA dans une VM de laboratoire isolée\n# Ne jamais exposer le serveur sur Internet",
-         limits="Trop lourd pour le PC actuel et sensible : laboratoire isolé uniquement, jamais sur un réseau client sans cadre écrit très strict.",
+         limits="Configuration minimale recommandée : 2 à 4 vCPU, 4 à 8 Go RAM, 20 Go SSD. Outil sensible : laboratoire isolé uniquement, jamais sur un réseau client sans cadre écrit très strict.",
          links=[("Dépôt officiel", "https://github.com/apache/caldera")]),
 ]
 
@@ -389,8 +389,8 @@ def page(title, description, root, body, extra_class=""):
   <link rel="canonical" href="https://life-is-nothing.github.io/NACF/">
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"NACF — Niger Anonymous Cyber Force","url":"https://life-is-nothing.github.io/NACF/","logo":"https://life-is-nothing.github.io/NACF/assets/nacf-emblem.webp","sameAs":["https://github.com/Life-Is-Nothing","https://t.me/LifIsNothing"]}}</script>
   <link rel="icon" href="{root}assets/nacf-emblem.webp">
-  <link rel="stylesheet" href="{root}assets/style.css?v=20261225-hacker">
-  <script src="{root}assets/app.js?v=20261225-hacker" defer></script>
+  <link rel="stylesheet" href="{root}assets/style.css?v=20261225-fold">
+  <script src="{root}assets/app.js?v=20261225-fold" defer></script>
 </head>
 <body class="{extra_class}">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -438,15 +438,25 @@ def tool_card(tool, detailed=False):
         </div>"""
     else:
         detail = f'<ul class="feature-list compact">{features}</ul><a class="text-link" href="tools/index.html#{slug(tool["name"])}">Voir fonctions et installation →</a>'
-    return f"""
-    <article class="tool-card reveal" id="{slug(tool['name'])}" data-group="{tool['group']}" data-search="{escape(search_text)}">
+    head = f"""
       <div class="tool-monogram" aria-hidden="true">{escape(''.join(word[0] for word in tool['name'].replace('-', ' ').split()[:2]).upper())}</div>
       <div class="tool-top">
         <span class="category">{escape(tool['category'])}</span>
         <span class="status status-{tool['tone']}">{escape(tool['status'])}</span>
       </div>
       <h3>{escape(tool['name'])} <small>{escape(tool['version'])}</small></h3>
-      <p>{escape(tool['summary'])}</p>
+      <p>{escape(tool['summary'])}</p>"""
+    if detailed:
+        return f"""
+    <article class="tool-card tool-card-fold reveal" id="{slug(tool['name'])}" data-group="{tool['group']}" data-search="{escape(search_text)}">
+      <details class="tool-fold">
+        <summary>{head}<span class="fold-hint">Voir la fiche</span></summary>
+        {detail}
+      </details>
+    </article>"""
+    return f"""
+    <article class="tool-card reveal" id="{slug(tool['name'])}" data-group="{tool['group']}" data-search="{escape(search_text)}">
+      {head}
       {detail}
     </article>"""
 

@@ -188,3 +188,14 @@
   }
   resize(); addEventListener("resize", resize, {passive:true}); raf = requestAnimationFrame(draw);
 })();
+
+(() => {
+  function openHashTool() {
+    if (!location.hash) return;
+    const card = document.querySelector(location.hash);
+    const fold = card?.querySelector(".tool-fold");
+    if (fold) { fold.open = true; card.scrollIntoView({block:"start"}); }
+  }
+  addEventListener("hashchange", openHashTool);
+  openHashTool();
+})();
