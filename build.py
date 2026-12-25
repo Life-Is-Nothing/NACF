@@ -1,0 +1,477 @@
+#!/usr/bin/env python3
+"""Generate the static NACF portfolio from the tool inventory below."""
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+TOOLS = [
+    # NACF creations
+    dict(group="nacf", name="ANON227 Pro", version="v1.3.8", category="Confidentialité", status="Public — téléchargeable", tone="public",
+         summary="Application bureau native qui route le TCP et le DNS du système via Tor, avec kill switch nftables et restauration réseau à la fermeture.",
+         features=["Globe du circuit TOI → Guard → Middle → Exit", "Choix du pays de sortie et bridges personnels", "Profils OSINT, CTF, Navigation, Strict et Personnalisé", "Test de fuites, historique local et rapports HTML/PDF avec IP masquées", "Aucun daemon : arrêt propre et restauration du réseau"],
+         platform="Ubuntu / Debian amd64 · GTK4 · Tor · nftables · PolicyKit",
+         install="sudo apt install ./ANON227_1.3.8_amd64.deb\n# Puis lancer ANON227 depuis le menu Applications",
+         limits="UDP et IPv6 publics bloqués pendant la protection. Tor ralentit la navigation, certains sites bloquent ses sorties et un compte connecté reste identifiable. Kali n’est pas encore testé.",
+         links=[("Télécharger la Release", "https://github.com/Life-Is-Nothing/ANON227/releases/tag/v1.3.8"), ("Code source", "https://github.com/Life-Is-Nothing/ANON227")]),
+    dict(group="nacf", name="HARMATTAN", version="v3.23.8", category="Audit réseau", status="Projet NACF — accès sur demande", tone="project",
+         summary="Suite locale de reconnaissance et d’audit pour réseaux autorisés, pensée pour les petites structures et les environnements à ressources limitées.",
+         features=["Découverte ARP et profils Nmap", "Topologie interactive et score de surface d’attaque", "Corrélation CVE et détection des changements", "Capture de trafic, exports PCAP/CSV", "Rapports HTML, PDF et DOCX avec logos NACF/client importables"],
+         platform="Linux · Python/Flask · interface locale 127.0.0.1:8088",
+         install="python3 -m venv venv\nvenv/bin/pip install -r requirements.txt\n./harmattan.sh\n# Ouvrir http://127.0.0.1:8088/login",
+         limits="Autorisation écrite obligatoire. Certaines fonctions exigent des privilèges réseau. Ne jamais exposer l’interface sur Internet et changer immédiatement le mot de passe initial.",
+         links=[]),
+    dict(group="nacf", name="KHAMSIN", version="v1.0", category="Audit réseau", status="Prototype en validation", tone="prototype",
+         summary="Successeur expérimental d’Harmattan pour la reconnaissance réseau locale et la visualisation des hôtes.",
+         features=["Scan ARP avec Scapy et persistance des hôtes", "Scans Nmap et file de tâches asynchrone", "Progression en direct", "Exports CSV, XLSX, DOCX et PDF", "Rôles, CSRF, CSP et limitation de débit"],
+         platform="Linux · interface locale 127.0.0.1:8089",
+         install="# Installation publique en cours de stabilisation.\n# Aucun paquet public validé pour le moment.",
+         limits="Prototype non présenté comme téléchargeable. Usage local et autorisé uniquement ; la procédure d’installation doit encore être corrigée et testée de bout en bout.",
+         links=[]),
+    dict(group="nacf", name="SAHEL SENTINEL", version="v1.4.8", category="Détection", status="Projet NACF — présentation", tone="project",
+         summary="Plateforme légère de détection, d’audit et de réponse aux incidents pour PME et ONG d’Afrique de l’Ouest.",
+         features=["Inventaire du réseau local /24", "Alertes cartographiées MITRE ATT&CK", "Corrélation CVE, CVSS, EPSS et KEV", "Leurres SSH/Telnet basse interaction", "Playbooks, sauvegarde chiffrée et rapports PDF/HTML/CSV/JSON"],
+         platform="Python 3, bibliothèque standard · interface locale 127.0.0.1:8090",
+         install="cd sahel-sentinel\n./sentinel.sh\n# Ou : python3 sentinel.py\n# Ouvrir http://127.0.0.1:8090",
+         limits="Découverte limitée au réseau local /24. Les estimations et indications de conformité ne remplacent pas un audit certifié. Autorisation écrite requise.",
+         links=[]),
+    dict(group="nacf", name="SAHEL SOC", version="v1.3.1", category="SOC", status="Projet NACF — présentation", tone="project",
+         summary="Centre d’opérations de sécurité local alimenté par Cowrie, Harmattan, SENTINEL et les journaux du système.",
+         features=["Incidents et sessions Cowrie regroupées", "Cartes géographiques réelles Natural Earth", "Règles Sigma en français et corrélation MITRE", "Playbooks avec approbation humaine", "Rôles, 2FA TOTP, sauvegardes chiffrées et rapports"],
+         platform="Python 3 · SQLite locale · interface 127.0.0.1:8091",
+         install="./soc.sh\n# Ouvrir http://127.0.0.1:8091",
+         limits="Ce n’est pas un EDR. L’agent lit des journaux locaux et ne scanne pas le réseau. Aucune action système n’est automatique sans approbation.",
+         links=[]),
+    dict(group="nacf", name="SAHEL SPIDER", version="v1.0.0", category="Reconnaissance", status="Projet NACF — présentation", tone="project",
+         summary="Reconnaissance de domaines en français, adaptée au Niger et à l’Afrique de l’Ouest.",
+         features=["38 modules de reconnaissance", "Phishing Mobile Money et typosquatting", "Usurpation de marque et surveillance", "Score transparent et cartes réelles", "Historique, comparaison, rapports PDF/JSON et résumé en haoussa"],
+         platform="Linux / Python · interface locale 127.0.0.1:8092 · CLI",
+         install="python3 -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\n./sahel-spider.sh\n# Ouvrir http://127.0.0.1:8092",
+         limits="Domaines autorisés par écrit uniquement. La géolocalisation IP reste approximative et un CDN peut masquer l’origine. Basé sur KUMO de karim852 — licence MIT.",
+         links=[]),
+    dict(group="nacf", name="SAHEL MOON", version="v1.0.0", category="Pentest web", status="Projet NACF — présentation", tone="project",
+         summary="Pentest web léger et non destructif, assisté par agents et IA locale optionnelle.",
+         features=["Reconnaissance web, en-têtes, cookies et CORS", "TLS, endpoints sensibles, API, GraphQL et Swagger", "Secrets JavaScript masqués et technologies CMS", "Surface phishing Mobile Money", "Graphe de chemins d’attaque et rapports PDF/JSON/Markdown"],
+         platform="Ubuntu/Linux léger · Python · interface locale 127.0.0.1:8093",
+         install="unzip SAHEL-MOON-v1.0.0.zip -d ~/sahel-moon\ncd ~/sahel-moon\n./sahel-moon.sh\n# Ouvrir http://127.0.0.1:8093",
+         limits="Laboratoire local ou cible autorisée par écrit uniquement. Pas d’exploit destructeur, de persistance ni d’extraction de données.",
+         links=[]),
+    dict(group="nacf", name="CyberSens", version="SaaS en développement", category="Sensibilisation", status="Service NACF — démo sur demande", tone="service",
+         summary="Sensibilisation des employés de PME et d’ONG par simulations contrôlées et formations adaptées au contexte africain.",
+         features=["Scénarios e-mail et WhatsApp", "Phishing et arnaques Mobile Money", "Double approbation avant campagne", "Page de formation après interaction", "Suivi des résultats et rapports PDF"],
+         platform="Service web/SaaS · démonstration contrôlée",
+         install="# Service hébergé : aucune installation publique.\n# Démonstration uniquement sur demande et périmètre écrit.",
+         limits="Aucun envoi réel sans autorisation écrite, périmètre défini et double approbation. CyberSens ne collecte jamais de mots de passe.",
+         links=[]),
+    dict(group="nacf", name="Netmap", version="2.0.0", category="Cartographie", status="Prototype en validation", tone="prototype",
+         summary="Observatoire et cartographie de réseau local avec interface web temps réel.",
+         features=["Découverte et empreinte des appareils", "Scans de ports par profils", "Empreinte web/TLS et corrélation CVE", "Score de risque, topologie et historique", "Exports HTML, CSV, Markdown et JSON"],
+         platform="Python ≥ 3.10 · interface locale 127.0.0.1:8471",
+         install="python3 -m pip install .\n./netmap serve\n# Variante capture/ARP : python3 -m pip install .[full]",
+         limits="Prototype en revalidation avec données réelles. Autorisation écrite obligatoire ; certaines fonctions demandent des privilèges élevés.",
+         links=[]),
+
+    # Tools used
+    dict(group="arsenal", name="Burp Suite Community", version="Outil principal web", category="Pentest web", status="Utilisé", tone="used",
+         summary="Proxy d’interception HTTP/HTTPS pour tester manuellement les applications web autorisées.",
+         features=["Interception et modification des requêtes", "Repeater, historique et comparaison de réponses", "Decoder et analyse des sessions", "Vérification authentification/autorisation", "Preuves techniques pour rapports"],
+         platform="Linux, Windows, macOS · installateur PortSwigger",
+         install="# 1. Télécharger l’installateur Linux x64 officiel\n# 2. Vérifier son SHA-256 sur la page PortSwigger\nchmod +x ./<installateur-burp-linux>\n./<installateur-burp-linux>",
+         limits="La version Community ne remplace pas toutes les fonctions automatisées de Professional. Tester uniquement les applications et périmètres autorisés.",
+         links=[("Téléchargement officiel", "https://portswigger.net/burp/downloads"), ("Documentation", "https://portswigger.net/burp/documentation/desktop/getting-started/download-and-install")]),
+    dict(group="arsenal", name="Nmap", version="Audit réseau", category="Réseau", status="Utilisé", tone="used",
+         summary="Découverte d’hôtes, ports, services et versions pour cartographier une surface d’exposition autorisée.",
+         features=["Découverte d’hôtes", "Détection de ports et services", "Identification de versions", "Scripts NSE", "Comparaison avant/après durcissement"],
+         platform="Linux, Windows, macOS",
+         install="sudo apt update\nsudo apt install nmap\nnmap --version",
+         limits="Un port ouvert ne prouve pas une vulnérabilité. Utiliser un rythme prudent et uniquement sur des cibles autorisées.",
+         links=[("Site officiel", "https://nmap.org/"), ("Installation Linux", "https://nmap.org/book/inst-linux.html")]),
+    dict(group="arsenal", name="Wireshark", version="Analyse réseau", category="Forensique réseau", status="Utilisé", tone="used",
+         summary="Capture et analyse de paquets pour comprendre le comportement réel d’un service ou diagnostiquer un réseau.",
+         features=["Suivi de conversations TCP/UDP", "Diagnostic DNS, DHCP, TLS et HTTP", "Filtres d’affichage avancés", "Investigation d’anomalies", "Preuves techniques en laboratoire"],
+         platform="Linux, Windows, macOS",
+         install="sudo apt update\nsudo apt install wireshark\nsudo usermod -aG wireshark \"$USER\"\n# Fermer puis rouvrir la session",
+         limits="Les captures peuvent contenir des données sensibles. Capturer seulement avec autorisation, filtrer tôt et protéger les fichiers PCAPNG.",
+         links=[("Téléchargement officiel", "https://www.wireshark.org/download.html")]),
+    dict(group="arsenal", name="Tor", version="Confidentialité", category="Réseau", status="Utilisé", tone="used",
+         summary="Acheminement du trafic configuré à travers des circuits Tor Guard, Middle et Exit, avec bridges si nécessaire.",
+         features=["Réduction de l’exposition de l’IP réelle", "Circuits à trois relais", "Bridges et transports enfichables", "Base technique d’ANON227", "Tests de fuites IP/DNS"],
+         platform="Linux, Windows, macOS, Android",
+         install="# Suivre le dépôt officiel du Tor Project pour ta distribution.\n# Sur Debian/Ubuntu, après ajout du dépôt officiel :\nsudo apt update\nsudo apt install tor deb.torproject.org-keyring",
+         limits="Tor ne rend pas automatiquement tout le système anonyme. Une application mal configurée peut contourner Tor ou fuiter le DNS.",
+         links=[("Guide officiel", "https://support.torproject.org/little-t-tor/getting-started/installing/")]),
+    dict(group="arsenal", name="Cowrie", version="Honeypot", category="Détection", status="Utilisé", tone="used",
+         summary="Honeypot SSH/Telnet qui journalise les tentatives, commandes et sessions dans un faux environnement isolé.",
+         features=["Faux shell interactif", "Journal des authentifications et commandes", "Collecte d’indicateurs d’attaque", "Alimentation de SAHEL SOC", "Apprentissage des techniques automatisées"],
+         platform="Linux · Python · utilisateur dédié non-root",
+         install="sudo apt update\nsudo apt install python3-venv build-essential libssl-dev libffi-dev\n# Créer un utilisateur dédié, puis dans son compte :\npython3 -m venv cowrie-env\nsource cowrie-env/bin/activate\npython -m pip install cowrie\ncowrie init\ncowrie start",
+         limits="Isoler le honeypot, ne jamais le lancer en root et traiter tout fichier téléchargé par un attaquant comme potentiellement malveillant.",
+         links=[("Documentation officielle", "https://docs.cowrie.org/en/latest/INSTALL.html")]),
+    dict(group="arsenal", name="UFW", version="Pare-feu", category="Durcissement", status="Utilisé", tone="used",
+         summary="Interface simple de gestion du pare-feu Linux pour réduire la surface exposée d’une machine.",
+         features=["Politiques par défaut", "Règles par port, protocole et source", "Profils d’applications", "Contrôle des services locaux", "Durcissement de poste Ubuntu"],
+         platform="Ubuntu / Debian",
+         install="sudo apt update\nsudo apt install ufw\nsudo ufw status verbose\n# Autoriser d’abord le vrai port SSH avant activation à distance",
+         limits="Une mauvaise règle peut couper l’accès distant. UFW ne remplace ni les mises à jour ni l’authentification forte.",
+         links=[("Documentation Ubuntu", "https://documentation.ubuntu.com/security/security-features/network/firewall")]),
+    dict(group="arsenal", name="Fail2Ban", version="Anti-brute-force", category="Durcissement", status="Utilisé", tone="used",
+         summary="Surveillance des journaux et bannissement temporaire des adresses qui multiplient les échecs d’authentification.",
+         features=["Détection des échecs répétés", "Bannissement temporaire par pare-feu", "Protection SSH", "Réglages locaux séparés", "Complément aux clés SSH et au MFA"],
+         platform="Linux · systemd · nftables/iptables",
+         install="sudo apt update\nsudo apt install fail2ban nftables python3-systemd\nsudo systemctl enable --now fail2ban\nsudo fail2ban-client -t\nsudo fail2ban-client status",
+         limits="Ne bloque pas une attaque très distribuée et peut bannir l’administrateur si mal réglé. Il complète les clés SSH, le MFA et les mises à jour.",
+         links=[("Guide d’installation", "https://github.com/fail2ban/fail2ban/wiki/How-to-install-fail2ban-packages")]),
+    dict(group="arsenal", name="OpenCode", version="Agent de code", category="Développement", status="Utilisé", tone="used",
+         summary="Agent IA de programmation dans le terminal pour explorer, corriger et prototyper du code sous contrôle humain.",
+         features=["Lecture et modification de code", "Aide au débogage", "Génération de scripts", "Exploration de projets", "Prototypage rapide"],
+         platform="Linux, macOS, Windows/WSL",
+         install="# Vérifier d’abord la version déjà installée.\n# Installation officielle actuelle :\ncurl -fsSL https://opencode.ai/v2/install | bash",
+         limits="Selon le fournisseur, prompts et code peuvent quitter la machine. Ne jamais ouvrir un dossier contenant clés, mots de passe ou données client sans contrôle du périmètre.",
+         links=[("Documentation officielle", "https://opencode.ai/docs")]),
+    dict(group="arsenal", name="Agentic Bug Hunter", version="Standalone", category="Bug bounty", status="Utilisé en labo", tone="used",
+         summary="Assistant IA en ligne de commande pour structurer reconnaissance, validation et rapport dans un périmètre autorisé.",
+         features=["Reconnaissance assistée", "Recherche de vulnérabilités", "Validation des résultats", "Préparation de rapports", "Mode standalone avec fournisseur LLM"],
+         platform="Linux · Python · fournisseur LLM configurable",
+         install="git clone https://github.com/Awarexone/Agentic-Bug-Hunter.git\ncd Agentic-Bug-Hunter\n./install.sh --agent standalone\nbughunter setup\nbughunter help",
+         limits="Un résultat IA n’est pas une preuve : reproduire et valider manuellement. Laboratoire, programme de bug bounty ou autorisation écrite uniquement.",
+         links=[("Dépôt officiel", "https://github.com/Awarexone/Agentic-Bug-Hunter")]),
+
+    # Evaluation
+    dict(group="evaluation", name="Stalker-Search", version="En évaluation", category="OSINT défensif", status="Essai en cours", tone="prototype",
+         summary="Scanner OSINT local pour rechercher l’exposition publique associée à un nom, un e-mail ou un téléphone.",
+         features=["Profils et documents publics", "Google dorks et API publiques", "Auto-audit d’empreinte numérique", "Interface locale", "Pistes à vérifier manuellement"],
+         platform="Linux x64 · Rust / binaire de Release",
+         install="# Option légère : binaire Linux x64 depuis les Releases\nchmod +x ./stalker-search-linux-x86_64\n./stalker-search-linux-x86_64\n# Interface locale annoncée : http://127.0.0.1:7878",
+         limits="Les identifiants recherchés sont envoyés aux moteurs et API interrogés. Homonymes et faux positifs fréquents. Soi-même ou autorisation explicite uniquement.",
+         links=[("Dépôt officiel", "https://github.com/Venky7514/Stalker-Search"), ("Releases", "https://github.com/Venky7514/Stalker-Search/releases")]),
+    dict(group="evaluation", name="Aliens_eye", version="En évaluation", category="OSINT défensif", status="Essai en cours", tone="prototype",
+         summary="Scanner de noms d’utilisateur sur de nombreuses plateformes, avec corrélation et exports.",
+         features=["Recherche de pseudonymes", "Détection assistée", "Corrélation de profils", "Exports JSON, CSV, HTML et Markdown", "Audit d’empreinte numérique autorisé"],
+         platform="Linux · Python · environnement virtuel",
+         install="python3 -m venv ~/.venvs/aliens-eye\nsource ~/.venvs/aliens-eye/bin/activate\npython -m pip install --upgrade pip\npython -m pip install aliens-eye\naliens_eye --help",
+         limits="Un profil trouvé ne prouve pas son propriétaire. Vérifier chaque résultat et respecter les conditions des plateformes.",
+         links=[("Dépôt officiel", "https://github.com/arxhr007/Aliens_eye")]),
+    dict(group="evaluation", name="Robin", version="Veille technologique", category="OSINT dark web", status="Non installé", tone="prototype",
+         summary="Outil OSINT dark web assisté par LLM : reformulation de requête, recherche via Tor, filtrage et synthèse.",
+         features=["Requêtes améliorées par LLM", "Moteurs dark web via Tor", "Filtrage des résultats", "Synthèse d’enquête", "Pistes de suivi et mode MCP"],
+         platform="Docker · Tor · clé API LLM ou modèle local",
+         install="docker pull apurvsg/robin:latest\n# Préparer un .env local, puis lancer en local uniquement :\ndocker run --rm -v \"$(pwd)/.env:/app/.env\" \\\n  --add-host=host.docker.internal:host-gateway \\\n  -p 127.0.0.1:8501:8501 apurvsg/robin:latest",
+         limits="Non installé et non utilisé en mission. Les appels au fournisseur LLM partent directement et peuvent contenir des requêtes sensibles. Vérifier indépendamment toute source.",
+         links=[("Dépôt officiel", "https://github.com/apurvsinghgautam/robin")]),
+]
+
+NAV = """
+<header class="site-header">
+  <a class="brand" href="{root}index.html" aria-label="NACF — accueil">
+    <img src="{root}assets/nacf-emblem.jpg" alt="" width="46" height="46">
+    <span><strong>NACF</strong><small>Niger Anonymous Cyber Force</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+    <a href="{root}index.html">Accueil</a>
+    <a href="{root}tools/index.html">Outils</a>
+    <a href="{root}index.html#projets">Projets</a>
+    <a href="{root}index.html#apropos">À propos</a>
+    <a href="{root}legal.html">Cadre légal</a>
+    <a class="nav-cta" href="https://github.com/Life-Is-Nothing" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+"""
+
+FOOTER = """
+<footer class="site-footer">
+  <div>
+    <strong>NACF — Niger Anonymous Cyber Force</strong>
+    <p>Protéger. Détecter. Répondre.</p>
+  </div>
+  <nav aria-label="Liens de pied de page">
+    <a href="{root}tools/index.html">Arsenal</a>
+    <a href="{root}legal.html">Cadre légal</a>
+    <a href="https://github.com/Life-Is-Nothing/NACF" target="_blank" rel="noopener">Dépôt NACF</a>
+    <a href="https://t.me/LifIsNothing" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+  <p class="copyright">© <span data-year></span> NACF · Life-Is-Nothing · Niamey, Niger</p>
+</footer>
+"""
+
+def page(title, description, root, body, extra_class=""):
+    return f"""<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)}</title>
+  <meta name="description" content="{escape(description)}">
+  <meta name="theme-color" content="#050807">
+  <meta property="og:title" content="{escape(title)}">
+  <meta property="og:description" content="{escape(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{root}assets/nacf-emblem.jpg">
+  <link rel="icon" href="{root}assets/nacf-emblem.jpg">
+  <link rel="stylesheet" href="{root}assets/style.css">
+  <script src="{root}assets/app.js" defer></script>
+</head>
+<body class="{extra_class}">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  {NAV.format(root=root)}
+  <main id="contenu">
+{body}
+  </main>
+  {FOOTER.format(root=root)}
+</body>
+</html>
+"""
+
+def tool_card(tool, detailed=False):
+    features = "".join(f"<li>{escape(item)}</li>" for item in tool["features"])
+    links = "".join(
+        f'<a class="button {"button-primary" if i == 0 else "button-ghost"}" href="{escape(url)}" target="_blank" rel="noopener">{escape(label)}</a>'
+        for i, (label, url) in enumerate(tool["links"])
+    )
+    search_text = " ".join([tool["name"], tool["category"], tool["summary"], " ".join(tool["features"])]).lower()
+    detail = ""
+    if detailed:
+        detail = f"""
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list">{features}</ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>{escape(tool['platform'])}</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>{escape(tool['install'])}</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">{escape(tool['limits'])}</p>
+            <div class="tool-links">{links}</div>
+          </div>
+        </div>"""
+    else:
+        detail = f'<ul class="feature-list compact">{features}</ul><a class="text-link" href="tools/index.html#{slug(tool["name"])}">Voir fonctions et installation →</a>'
+    return f"""
+    <article class="tool-card" id="{slug(tool['name'])}" data-group="{tool['group']}" data-search="{escape(search_text)}">
+      <div class="tool-top">
+        <span class="category">{escape(tool['category'])}</span>
+        <span class="status status-{tool['tone']}">{escape(tool['status'])}</span>
+      </div>
+      <h3>{escape(tool['name'])} <small>{escape(tool['version'])}</small></h3>
+      <p>{escape(tool['summary'])}</p>
+      {detail}
+    </article>"""
+
+def slug(name):
+    return "".join(ch.lower() if ch.isalnum() else "-" for ch in name).strip("-").replace("--", "-")
+
+def home():
+    featured_names = ["ANON227 Pro", "HARMATTAN", "SAHEL SOC", "SAHEL SPIDER", "CyberSens", "SAHEL MOON"]
+    featured = "".join(tool_card(next(t for t in TOOLS if t["name"] == name)) for name in featured_names)
+    arsenal = "".join(
+        f'<a class="arsenal-chip" href="tools/index.html#{slug(t["name"])}"><strong>{escape(t["name"])}</strong><span>{escape(t["category"])}</span></a>'
+        for t in TOOLS if t["group"] != "nacf"
+    )
+    body = f"""
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">// NIGER · CYBERSÉCURITÉ · AFRIQUE FRANCOPHONE</p>
+        <h1>NACF<br><span>Niger Anonymous<br>Cyber Force</span></h1>
+        <p class="hero-lead">Des outils de cybersécurité légers, concrets et adaptés aux réalités du Niger et de l’Afrique de l’Ouest : audit réseau, détection, confidentialité, OSINT défensif et sensibilisation.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="tools/index.html">Explorer l’arsenal</a>
+          <a class="button button-ghost" href="https://github.com/Life-Is-Nothing/ANON227/releases/tag/v1.3.8" target="_blank" rel="noopener">Télécharger ANON227</a>
+        </div>
+        <ul class="hero-points">
+          <li>Usage autorisé uniquement</li>
+          <li>Conçu pour machines légères</li>
+          <li>Français d’abord</li>
+        </ul>
+      </div>
+      <div class="hero-emblem">
+        <img src="assets/nacf-emblem.jpg" alt="Emblème Niger Anonymous Cyber Force" width="900" height="900">
+        <p>PROTÉGER · DÉTECTER · RÉPONDRE</p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Chiffres du portfolio">
+      <div><strong>9</strong><span>projets NACF</span></div>
+      <div><strong>9</strong><span>outils actifs utilisés</span></div>
+      <div><strong>3</strong><span>outils en évaluation</span></div>
+      <div><strong>1</strong><span>téléchargement public</span></div>
+    </section>
+
+    <section class="section warning">
+      <div class="warning-icon" aria-hidden="true">!</div>
+      <div>
+        <h2>Éducation, recherche et tests autorisés uniquement</h2>
+        <p>Les outils présentés ici servent à protéger, auditer et apprendre. Ne les utilise jamais contre un système, un réseau, un domaine ou une personne sans autorisation écrite explicite. Un résultat d’outil n’est pas une preuve : il doit être vérifié.</p>
+      </div>
+    </section>
+
+    <section class="section" id="projets">
+      <div class="section-heading">
+        <p class="eyebrow">// PROJETS NACF</p>
+        <h2>Construire des défenses adaptées au terrain</h2>
+        <p>Chaque projet répond à un besoin concret : voir le réseau, détecter les attaques, protéger la vie privée, sensibiliser les utilisateurs et produire des rapports exploitables.</p>
+      </div>
+      <div class="tool-grid">{featured}</div>
+      <p class="section-action"><a class="button button-ghost" href="tools/index.html">Voir les 21 outils détaillés</a></p>
+    </section>
+
+    <section class="section arsenal-section">
+      <div class="section-heading">
+        <p class="eyebrow">// ARSENAL UTILISÉ</p>
+        <h2>Les outils du quotidien et ceux en évaluation</h2>
+        <p>Burp Suite, Nmap, Wireshark, Tor, Cowrie, durcissement Linux, agents de code et OSINT défensif — avec leur rôle réel, leur installation et leurs limites.</p>
+      </div>
+      <div class="arsenal-grid">{arsenal}</div>
+    </section>
+
+    <section class="section about" id="apropos">
+      <div>
+        <p class="eyebrow">// À PROPOS</p>
+        <h2>Life-Is-Nothing</h2>
+        <p><strong>Mohamed Adoungouss Ibrahim</strong> — Responsable Sécurité Offensive &amp; Audit à l’ASN, titulaire d’un DUT Cybersécurité de l’IUT de Dosso et étudiant en Licence 3 Cybersécurité.</p>
+        <p>Objectif : devenir une référence cybersécurité au Niger et au-delà, en construisant des outils utiles aux PME, ONG, étudiants et équipes techniques d’Afrique francophone.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Life-Is-Nothing" target="_blank" rel="noopener">GitHub</a>
+          <a class="button button-ghost" href="https://t.me/LifIsNothing" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+      <div class="principles">
+        <article><strong>01 · Terrain</strong><p>Des outils pensés pour les contraintes réelles : petites machines, connexion limitée, Mobile Money, PME et ONG.</p></article>
+        <article><strong>02 · Preuve</strong><p>Des résultats vérifiables, des rapports clairs et aucune promesse magique.</p></article>
+        <article><strong>03 · Éthique</strong><p>Autorisation écrite, périmètre défini et protection des données avant toute action.</p></article>
+      </div>
+    </section>
+    """
+    return page("NACF — Niger Anonymous Cyber Force | Portfolio cybersécurité",
+                "Portfolio NACF : outils de cybersécurité créés et utilisés par Life-Is-Nothing, fonctionnalités, installation et cadre d’usage autorisé.",
+                "", body, "home-page")
+
+def tools_page():
+    groups = [
+        ("nacf", "Outils créés par NACF", "Projets conçus pour l’audit, la détection, la confidentialité et la sensibilisation. Seul ANON227 est actuellement téléchargeable publiquement ; les autres sont présentés honnêtement selon leur état."),
+        ("arsenal", "Arsenal utilisé", "Outils tiers réellement utilisés dans le travail quotidien, le laboratoire et le durcissement."),
+        ("evaluation", "Veille et évaluation", "Outils en essai ou étudiés. Ils ne sont pas présentés comme maîtrisés ni utilisés en mission."),
+    ]
+    sections = ""
+    for group, title, intro in groups:
+        cards = "".join(tool_card(t, detailed=True) for t in TOOLS if t["group"] == group)
+        sections += f"""
+        <section class="section tool-section" data-section="{group}">
+          <div class="section-heading">
+            <p class="eyebrow">// {escape(title.upper())}</p>
+            <h2>{escape(title)}</h2>
+            <p>{escape(intro)}</p>
+          </div>
+          <div class="tool-list">{cards}</div>
+        </section>"""
+    body = f"""
+    <section class="page-hero">
+      <p class="eyebrow">// ARSENAL NACF</p>
+      <h1>Outils, fonctionnalités<br>et installation</h1>
+      <p>21 outils détaillés : 9 créations NACF, 9 outils actifs utilisés et 3 outils en évaluation. Chaque fiche indique ce que l’outil fait, comment l’installer ou le lancer, et ce qu’il ne faut pas en attendre.</p>
+      <div class="tool-toolbar">
+        <label class="search-box">
+          <span>Rechercher un outil</span>
+          <input id="tool-search" type="search" placeholder="Ex. Tor, réseau, OSINT, SOC…" autocomplete="off">
+        </label>
+        <div class="filter-row" role="group" aria-label="Filtrer les outils">
+          <button type="button" class="filter active" data-filter="all">Tous</button>
+          <button type="button" class="filter" data-filter="nacf">Créations NACF</button>
+          <button type="button" class="filter" data-filter="arsenal">Arsenal utilisé</button>
+          <button type="button" class="filter" data-filter="evaluation">Évaluation</button>
+        </div>
+        <p id="tool-count" class="tool-count" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="section warning compact-warning">
+      <div class="warning-icon" aria-hidden="true">!</div>
+      <div>
+        <h2>Autorisation écrite obligatoire</h2>
+        <p>Scanners, proxies, honeypots et outils OSINT doivent rester dans un laboratoire, sur tes propres systèmes ou dans un périmètre écrit autorisé.</p>
+      </div>
+    </section>
+    {sections}
+    <p id="no-results" class="no-results" hidden>Aucun outil ne correspond à cette recherche.</p>
+    """
+    return page("Outils NACF — fonctionnalités et installation",
+                "Arsenal NACF détaillé : créations, outils utilisés, fonctionnalités, plateformes, installation et limites.",
+                "../", body, "tools-page")
+
+def legal_page():
+    body = """
+    <section class="page-hero narrow">
+      <p class="eyebrow">// CADRE LÉGAL ET ÉTHIQUE</p>
+      <h1>Utiliser les outils<br>avec autorisation</h1>
+      <p>Ce portfolio présente des outils de cybersécurité à but éducatif, défensif et professionnel. Il ne donne aucune autorisation d’attaquer un système tiers.</p>
+    </section>
+    <section class="section legal-grid">
+      <article><h2>1. Autorisation écrite</h2><p>Avant tout scan, test, capture ou investigation, obtiens une autorisation écrite précisant le propriétaire, le périmètre, les dates, les méthodes permises et les contacts d’urgence.</p></article>
+      <article><h2>2. Données personnelles</h2><p>Ne collecte que les données nécessaires. Protège les captures, journaux et rapports. Ne publie jamais mots de passe, clés API, adresses privées, journaux bruts ou données client.</p></article>
+      <article><h2>3. Résultats à vérifier</h2><p>Un scanner, un agent IA ou un moteur OSINT peut produire des faux positifs. Chaque conclusion importante doit être reproduite et confirmée manuellement.</p></article>
+      <article><h2>4. Outils tiers</h2><p>Les outils tiers appartiennent à leurs auteurs et restent soumis à leurs licences et conditions. Les liens officiels sont fournis pour installation et documentation.</p></article>
+      <article><h2>5. Projets NACF</h2><p>Sauf mention contraire, les projets NACF présentés sans lien de téléchargement sont des prototypes, outils internes ou services en développement. Leur présentation ne vaut pas mise à disposition publique.</p></article>
+      <article><h2>6. Contact</h2><p>Pour une démonstration, une formation ou un audit autorisé, contacte NACF via <a href="https://github.com/Life-Is-Nothing" target="_blank" rel="noopener">GitHub</a> ou <a href="https://t.me/LifIsNothing" target="_blank" rel="noopener">Telegram</a>.</p></article>
+    </section>
+    """
+    return page("Cadre légal — NACF", "Cadre légal et éthique d’utilisation des outils présentés par NACF.", "", body, "legal-page")
+
+def not_found():
+    body = """
+    <section class="page-hero narrow center">
+      <img class="not-found-emblem" src="assets/nacf-emblem.jpg" alt="">
+      <p class="eyebrow">// ERREUR 404</p>
+      <h1>Page introuvable</h1>
+      <p>Cette page n’existe pas ou a été déplacée.</p>
+      <p><a class="button button-primary" href="index.html">Retour à l’accueil</a></p>
+    </section>
+    """
+    return page("Page introuvable — NACF", "Page introuvable sur le portfolio NACF.", "", body)
+
+def readme():
+    return """# NACF — Niger Anonymous Cyber Force
+
+Portfolio cybersécurité de **Life-Is-Nothing** : outils créés, arsenal utilisé, fonctionnalités, installation et cadre d’usage autorisé.
+
+## Contenu
+
+- `index.html` — page d’accueil du portfolio
+- `tools/index.html` — 21 fiches outils détaillées
+- `legal.html` — cadre légal et éthique
+- `assets/` — emblème, styles et JavaScript
+- `build.py` — générateur statique et inventaire des outils
+
+## Générer le site
+
+```bash
+python3 build.py
+```
+
+## Cadre d’utilisation
+
+Éducation, recherche, défense et tests explicitement autorisés uniquement.
+Ne jamais utiliser ces outils contre un système, un réseau, un domaine ou une
+personne sans autorisation écrite.
+
+## Liens
+
+- GitHub : https://github.com/Life-Is-Nothing
+- ANON227 : https://github.com/Life-Is-Nothing/ANON227
+- Telegram : https://t.me/LifIsNothing
+"""
+
+def main():
+    (ROOT / "tools").mkdir(exist_ok=True)
+    (ROOT / "index.html").write_text(home(), encoding="utf-8")
+    (ROOT / "tools" / "index.html").write_text(tools_page(), encoding="utf-8")
+    (ROOT / "legal.html").write_text(legal_page(), encoding="utf-8")
+    (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
+    (ROOT / "README.md").write_text(readme(), encoding="utf-8")
+    print(f"Generated NACF portfolio with {len(TOOLS)} tools in {ROOT}")
+
+if __name__ == "__main__":
+    main()

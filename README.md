@@ -1,22 +1,29 @@
-# 🔴 NACF — Niger Anonymous Cyber Force
+# NACF — Niger Anonymous Cyber Force
 
-Community cybersecurity platform focused on **francophone Africa**.
+Portfolio cybersécurité de **Life-Is-Nothing** : outils créés, arsenal utilisé, fonctionnalités, installation et cadre d’usage autorisé.
 
-## Project
+## Contenu
 
-Static / web content for awareness and community presence.
+- `index.html` — page d’accueil du portfolio
+- `tools/index.html` — 21 fiches outils détaillées
+- `legal.html` — cadre légal et éthique
+- `assets/` — emblème, styles et JavaScript
+- `build.py` — générateur statique et inventaire des outils
+
+## Générer le site
 
 ```bash
-git clone https://github.com/Life-Is-Nothing/NACF.git
-cd NACF
-# open index.html in a browser
+python3 build.py
 ```
 
-## Related
+## Cadre d’utilisation
 
-- [HARMATTAN Suite](https://github.com/Life-Is-Nothing/harmattan-suite)
-- [africa-cyber-resources](https://github.com/Life-Is-Nothing/africa-cyber-resources)
+Éducation, recherche, défense et tests explicitement autorisés uniquement.
+Ne jamais utiliser ces outils contre un système, un réseau, un domaine ou une
+personne sans autorisation écrite.
 
-## Author
+## Liens
 
-Mohamed Adoungouss Ibrahim · [@Life-Is-Nothing](https://github.com/Life-Is-Nothing)
+- GitHub : https://github.com/Life-Is-Nothing
+- ANON227 : https://github.com/Life-Is-Nothing/ANON227
+- Telegram : https://t.me/LifIsNothing

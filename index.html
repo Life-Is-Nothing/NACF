@@ -1,51 +1,182 @@
-<!DOCTYPE html>
-<html lang='fr'>
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset='UTF-8'>
-  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-  <title>NACF - Niger Africa Cyber Forum</title>
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family: 'Segoe UI', sans-serif; background:#0d1117; color:#e6edf3; }
-    header { background:linear-gradient(135deg,#cc0000,#1a1a2e); padding:60px 20px; text-align:center; }
-    header h1 { font-size:2.8em; margin-bottom:10px; }
-    header p { font-size:1.2em; opacity:0.85; }
-    .badge { display:inline-block; background:#cc0000; color:white; padding:4px 12px; border-radius:20px; font-size:0.85em; margin-top:15px; }
-    .stats { display:flex; justify-content:center; gap:40px; padding:40px 20px; background:#161b22; }
-    .stat { text-align:center; }
-    .stat h2 { font-size:2.5em; color:#cc0000; }
-    .stat p { opacity:0.7; }
-    .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:50px 20px; }
-    .card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:25px; width:280px; }
-    .card h3 { color:#cc0000; margin-bottom:10px; }
-    .card p { opacity:0.75; line-height:1.6; }
-    .cta { text-align:center; padding:50px 20px; }
-    .cta a { background:#cc0000; color:white; padding:14px 35px; border-radius:8px; text-decoration:none; font-size:1.1em; }
-    footer { text-align:center; padding:25px; opacity:0.5; border-top:1px solid #30363d; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NACF — Niger Anonymous Cyber Force | Portfolio cybersécurité</title>
+  <meta name="description" content="Portfolio NACF : outils de cybersécurité créés et utilisés par Life-Is-Nothing, fonctionnalités, installation et cadre d’usage autorisé.">
+  <meta name="theme-color" content="#050807">
+  <meta property="og:title" content="NACF — Niger Anonymous Cyber Force | Portfolio cybersécurité">
+  <meta property="og:description" content="Portfolio NACF : outils de cybersécurité créés et utilisés par Life-Is-Nothing, fonctionnalités, installation et cadre d’usage autorisé.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/nacf-emblem.jpg">
+  <link rel="icon" href="assets/nacf-emblem.jpg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
 </head>
-<body>
-  <header>
-    <h1>NACF</h1>
-    <p>Niger Africa Cyber Forum</p>
-    <p>La communaute cybersecurite de l Afrique francophone</p>
-    <span class='badge'>En developpement</span>
-  </header>
-  <section class='stats'>
-    <div class='stat'><h2>54</h2><p>Pays africains</p></div>
-    <div class='stat'><h2>FR</h2><p>Langue principale</p></div>
-    <div class='stat'><h2>0</h2><p>Ressources (bientot)</p></div>
-  </section>
-  <section class='cards'>
-    <div class='card'><h3>Forum</h3><p>Discussions, questions et partage de connaissances en cybersecurite.</p></div>
-    <div class='card'><h3>CTF Writeups</h3><p>Solutions de challenges CTF en francais pour apprendre ensemble.</p></div>
-    <div class='card'><h3>Ressources</h3><p>Cours, outils et certifications recommandes pour debuter.</p></div>
-    <div class='card'><h3>Evenements</h3><p>Conferences, hackathons et competitions cyber en Afrique.</p></div>
-  </section>
-  <section class='cta'>
-    <p style='margin-bottom:20px;font-size:1.1em;'>Rejoignez la communaute</p>
-    <a href='https://github.com/ibramoha2/NACF'>Contribuer sur GitHub</a>
-  </section>
-  <footer><p>NACF &copy; 2024 — ibramoha2 | Niamey, Niger</p></footer>
+<body class="home-page">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="NACF — accueil">
+    <img src="assets/nacf-emblem.jpg" alt="" width="46" height="46">
+    <span><strong>NACF</strong><small>Niger Anonymous Cyber Force</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="tools/index.html">Outils</a>
+    <a href="index.html#projets">Projets</a>
+    <a href="index.html#apropos">À propos</a>
+    <a href="legal.html">Cadre légal</a>
+    <a class="nav-cta" href="https://github.com/Life-Is-Nothing" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+  <main id="contenu">
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">// NIGER · CYBERSÉCURITÉ · AFRIQUE FRANCOPHONE</p>
+        <h1>NACF<br><span>Niger Anonymous<br>Cyber Force</span></h1>
+        <p class="hero-lead">Des outils de cybersécurité légers, concrets et adaptés aux réalités du Niger et de l’Afrique de l’Ouest : audit réseau, détection, confidentialité, OSINT défensif et sensibilisation.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="tools/index.html">Explorer l’arsenal</a>
+          <a class="button button-ghost" href="https://github.com/Life-Is-Nothing/ANON227/releases/tag/v1.3.8" target="_blank" rel="noopener">Télécharger ANON227</a>
+        </div>
+        <ul class="hero-points">
+          <li>Usage autorisé uniquement</li>
+          <li>Conçu pour machines légères</li>
+          <li>Français d’abord</li>
+        </ul>
+      </div>
+      <div class="hero-emblem">
+        <img src="assets/nacf-emblem.jpg" alt="Emblème Niger Anonymous Cyber Force" width="900" height="900">
+        <p>PROTÉGER · DÉTECTER · RÉPONDRE</p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Chiffres du portfolio">
+      <div><strong>9</strong><span>projets NACF</span></div>
+      <div><strong>9</strong><span>outils actifs utilisés</span></div>
+      <div><strong>3</strong><span>outils en évaluation</span></div>
+      <div><strong>1</strong><span>téléchargement public</span></div>
+    </section>
+
+    <section class="section warning">
+      <div class="warning-icon" aria-hidden="true">!</div>
+      <div>
+        <h2>Éducation, recherche et tests autorisés uniquement</h2>
+        <p>Les outils présentés ici servent à protéger, auditer et apprendre. Ne les utilise jamais contre un système, un réseau, un domaine ou une personne sans autorisation écrite explicite. Un résultat d’outil n’est pas une preuve : il doit être vérifié.</p>
+      </div>
+    </section>
+
+    <section class="section" id="projets">
+      <div class="section-heading">
+        <p class="eyebrow">// PROJETS NACF</p>
+        <h2>Construire des défenses adaptées au terrain</h2>
+        <p>Chaque projet répond à un besoin concret : voir le réseau, détecter les attaques, protéger la vie privée, sensibiliser les utilisateurs et produire des rapports exploitables.</p>
+      </div>
+      <div class="tool-grid">
+    <article class="tool-card" id="anon227-pro" data-group="nacf" data-search="anon227 pro confidentialité application bureau native qui route le tcp et le dns du système via tor, avec kill switch nftables et restauration réseau à la fermeture. globe du circuit toi → guard → middle → exit choix du pays de sortie et bridges personnels profils osint, ctf, navigation, strict et personnalisé test de fuites, historique local et rapports html/pdf avec ip masquées aucun daemon : arrêt propre et restauration du réseau">
+      <div class="tool-top">
+        <span class="category">Confidentialité</span>
+        <span class="status status-public">Public — téléchargeable</span>
+      </div>
+      <h3>ANON227 Pro <small>v1.3.8</small></h3>
+      <p>Application bureau native qui route le TCP et le DNS du système via Tor, avec kill switch nftables et restauration réseau à la fermeture.</p>
+      <ul class="feature-list compact"><li>Globe du circuit TOI → Guard → Middle → Exit</li><li>Choix du pays de sortie et bridges personnels</li><li>Profils OSINT, CTF, Navigation, Strict et Personnalisé</li><li>Test de fuites, historique local et rapports HTML/PDF avec IP masquées</li><li>Aucun daemon : arrêt propre et restauration du réseau</li></ul><a class="text-link" href="tools/index.html#anon227-pro">Voir fonctions et installation →</a>
+    </article>
+    <article class="tool-card" id="harmattan" data-group="nacf" data-search="harmattan audit réseau suite locale de reconnaissance et d’audit pour réseaux autorisés, pensée pour les petites structures et les environnements à ressources limitées. découverte arp et profils nmap topologie interactive et score de surface d’attaque corrélation cve et détection des changements capture de trafic, exports pcap/csv rapports html, pdf et docx avec logos nacf/client importables">
+      <div class="tool-top">
+        <span class="category">Audit réseau</span>
+        <span class="status status-project">Projet NACF — accès sur demande</span>
+      </div>
+      <h3>HARMATTAN <small>v3.23.8</small></h3>
+      <p>Suite locale de reconnaissance et d’audit pour réseaux autorisés, pensée pour les petites structures et les environnements à ressources limitées.</p>
+      <ul class="feature-list compact"><li>Découverte ARP et profils Nmap</li><li>Topologie interactive et score de surface d’attaque</li><li>Corrélation CVE et détection des changements</li><li>Capture de trafic, exports PCAP/CSV</li><li>Rapports HTML, PDF et DOCX avec logos NACF/client importables</li></ul><a class="text-link" href="tools/index.html#harmattan">Voir fonctions et installation →</a>
+    </article>
+    <article class="tool-card" id="sahel-soc" data-group="nacf" data-search="sahel soc soc centre d’opérations de sécurité local alimenté par cowrie, harmattan, sentinel et les journaux du système. incidents et sessions cowrie regroupées cartes géographiques réelles natural earth règles sigma en français et corrélation mitre playbooks avec approbation humaine rôles, 2fa totp, sauvegardes chiffrées et rapports">
+      <div class="tool-top">
+        <span class="category">SOC</span>
+        <span class="status status-project">Projet NACF — présentation</span>
+      </div>
+      <h3>SAHEL SOC <small>v1.3.1</small></h3>
+      <p>Centre d’opérations de sécurité local alimenté par Cowrie, Harmattan, SENTINEL et les journaux du système.</p>
+      <ul class="feature-list compact"><li>Incidents et sessions Cowrie regroupées</li><li>Cartes géographiques réelles Natural Earth</li><li>Règles Sigma en français et corrélation MITRE</li><li>Playbooks avec approbation humaine</li><li>Rôles, 2FA TOTP, sauvegardes chiffrées et rapports</li></ul><a class="text-link" href="tools/index.html#sahel-soc">Voir fonctions et installation →</a>
+    </article>
+    <article class="tool-card" id="sahel-spider" data-group="nacf" data-search="sahel spider reconnaissance reconnaissance de domaines en français, adaptée au niger et à l’afrique de l’ouest. 38 modules de reconnaissance phishing mobile money et typosquatting usurpation de marque et surveillance score transparent et cartes réelles historique, comparaison, rapports pdf/json et résumé en haoussa">
+      <div class="tool-top">
+        <span class="category">Reconnaissance</span>
+        <span class="status status-project">Projet NACF — présentation</span>
+      </div>
+      <h3>SAHEL SPIDER <small>v1.0.0</small></h3>
+      <p>Reconnaissance de domaines en français, adaptée au Niger et à l’Afrique de l’Ouest.</p>
+      <ul class="feature-list compact"><li>38 modules de reconnaissance</li><li>Phishing Mobile Money et typosquatting</li><li>Usurpation de marque et surveillance</li><li>Score transparent et cartes réelles</li><li>Historique, comparaison, rapports PDF/JSON et résumé en haoussa</li></ul><a class="text-link" href="tools/index.html#sahel-spider">Voir fonctions et installation →</a>
+    </article>
+    <article class="tool-card" id="cybersens" data-group="nacf" data-search="cybersens sensibilisation sensibilisation des employés de pme et d’ong par simulations contrôlées et formations adaptées au contexte africain. scénarios e-mail et whatsapp phishing et arnaques mobile money double approbation avant campagne page de formation après interaction suivi des résultats et rapports pdf">
+      <div class="tool-top">
+        <span class="category">Sensibilisation</span>
+        <span class="status status-service">Service NACF — démo sur demande</span>
+      </div>
+      <h3>CyberSens <small>SaaS en développement</small></h3>
+      <p>Sensibilisation des employés de PME et d’ONG par simulations contrôlées et formations adaptées au contexte africain.</p>
+      <ul class="feature-list compact"><li>Scénarios e-mail et WhatsApp</li><li>Phishing et arnaques Mobile Money</li><li>Double approbation avant campagne</li><li>Page de formation après interaction</li><li>Suivi des résultats et rapports PDF</li></ul><a class="text-link" href="tools/index.html#cybersens">Voir fonctions et installation →</a>
+    </article>
+    <article class="tool-card" id="sahel-moon" data-group="nacf" data-search="sahel moon pentest web pentest web léger et non destructif, assisté par agents et ia locale optionnelle. reconnaissance web, en-têtes, cookies et cors tls, endpoints sensibles, api, graphql et swagger secrets javascript masqués et technologies cms surface phishing mobile money graphe de chemins d’attaque et rapports pdf/json/markdown">
+      <div class="tool-top">
+        <span class="category">Pentest web</span>
+        <span class="status status-project">Projet NACF — présentation</span>
+      </div>
+      <h3>SAHEL MOON <small>v1.0.0</small></h3>
+      <p>Pentest web léger et non destructif, assisté par agents et IA locale optionnelle.</p>
+      <ul class="feature-list compact"><li>Reconnaissance web, en-têtes, cookies et CORS</li><li>TLS, endpoints sensibles, API, GraphQL et Swagger</li><li>Secrets JavaScript masqués et technologies CMS</li><li>Surface phishing Mobile Money</li><li>Graphe de chemins d’attaque et rapports PDF/JSON/Markdown</li></ul><a class="text-link" href="tools/index.html#sahel-moon">Voir fonctions et installation →</a>
+    </article></div>
+      <p class="section-action"><a class="button button-ghost" href="tools/index.html">Voir les 21 outils détaillés</a></p>
+    </section>
+
+    <section class="section arsenal-section">
+      <div class="section-heading">
+        <p class="eyebrow">// ARSENAL UTILISÉ</p>
+        <h2>Les outils du quotidien et ceux en évaluation</h2>
+        <p>Burp Suite, Nmap, Wireshark, Tor, Cowrie, durcissement Linux, agents de code et OSINT défensif — avec leur rôle réel, leur installation et leurs limites.</p>
+      </div>
+      <div class="arsenal-grid"><a class="arsenal-chip" href="tools/index.html#burp-suite-community"><strong>Burp Suite Community</strong><span>Pentest web</span></a><a class="arsenal-chip" href="tools/index.html#nmap"><strong>Nmap</strong><span>Réseau</span></a><a class="arsenal-chip" href="tools/index.html#wireshark"><strong>Wireshark</strong><span>Forensique réseau</span></a><a class="arsenal-chip" href="tools/index.html#tor"><strong>Tor</strong><span>Réseau</span></a><a class="arsenal-chip" href="tools/index.html#cowrie"><strong>Cowrie</strong><span>Détection</span></a><a class="arsenal-chip" href="tools/index.html#ufw"><strong>UFW</strong><span>Durcissement</span></a><a class="arsenal-chip" href="tools/index.html#fail2ban"><strong>Fail2Ban</strong><span>Durcissement</span></a><a class="arsenal-chip" href="tools/index.html#opencode"><strong>OpenCode</strong><span>Développement</span></a><a class="arsenal-chip" href="tools/index.html#agentic-bug-hunter"><strong>Agentic Bug Hunter</strong><span>Bug bounty</span></a><a class="arsenal-chip" href="tools/index.html#stalker-search"><strong>Stalker-Search</strong><span>OSINT défensif</span></a><a class="arsenal-chip" href="tools/index.html#aliens-eye"><strong>Aliens_eye</strong><span>OSINT défensif</span></a><a class="arsenal-chip" href="tools/index.html#robin"><strong>Robin</strong><span>OSINT dark web</span></a></div>
+    </section>
+
+    <section class="section about" id="apropos">
+      <div>
+        <p class="eyebrow">// À PROPOS</p>
+        <h2>Life-Is-Nothing</h2>
+        <p><strong>Mohamed Adoungouss Ibrahim</strong> — Responsable Sécurité Offensive &amp; Audit à l’ASN, titulaire d’un DUT Cybersécurité de l’IUT de Dosso et étudiant en Licence 3 Cybersécurité.</p>
+        <p>Objectif : devenir une référence cybersécurité au Niger et au-delà, en construisant des outils utiles aux PME, ONG, étudiants et équipes techniques d’Afrique francophone.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Life-Is-Nothing" target="_blank" rel="noopener">GitHub</a>
+          <a class="button button-ghost" href="https://t.me/LifIsNothing" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+      <div class="principles">
+        <article><strong>01 · Terrain</strong><p>Des outils pensés pour les contraintes réelles : petites machines, connexion limitée, Mobile Money, PME et ONG.</p></article>
+        <article><strong>02 · Preuve</strong><p>Des résultats vérifiables, des rapports clairs et aucune promesse magique.</p></article>
+        <article><strong>03 · Éthique</strong><p>Autorisation écrite, périmètre défini et protection des données avant toute action.</p></article>
+      </div>
+    </section>
+    
+  </main>
+  
+<footer class="site-footer">
+  <div>
+    <strong>NACF — Niger Anonymous Cyber Force</strong>
+    <p>Protéger. Détecter. Répondre.</p>
+  </div>
+  <nav aria-label="Liens de pied de page">
+    <a href="tools/index.html">Arsenal</a>
+    <a href="legal.html">Cadre légal</a>
+    <a href="https://github.com/Life-Is-Nothing/NACF" target="_blank" rel="noopener">Dépôt NACF</a>
+    <a href="https://t.me/LifIsNothing" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+  <p class="copyright">© <span data-year></span> NACF · Life-Is-Nothing · Niamey, Niger</p>
+</footer>
+
 </body>
 </html>

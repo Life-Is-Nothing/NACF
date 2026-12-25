@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outils NACF — fonctionnalités et installation</title>
+  <meta name="description" content="Arsenal NACF détaillé : créations, outils utilisés, fonctionnalités, plateformes, installation et limites.">
+  <meta name="theme-color" content="#050807">
+  <meta property="og:title" content="Outils NACF — fonctionnalités et installation">
+  <meta property="og:description" content="Arsenal NACF détaillé : créations, outils utilisés, fonctionnalités, plateformes, installation et limites.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/nacf-emblem.jpg">
+  <link rel="icon" href="../assets/nacf-emblem.jpg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body class="tools-page">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="NACF — accueil">
+    <img src="../assets/nacf-emblem.jpg" alt="" width="46" height="46">
+    <span><strong>NACF</strong><small>Niger Anonymous Cyber Force</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+    <a href="../index.html">Accueil</a>
+    <a href="../tools/index.html">Outils</a>
+    <a href="../index.html#projets">Projets</a>
+    <a href="../index.html#apropos">À propos</a>
+    <a href="../legal.html">Cadre légal</a>
+    <a class="nav-cta" href="https://github.com/Life-Is-Nothing" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+  <main id="contenu">
+
+    <section class="page-hero">
+      <p class="eyebrow">// ARSENAL NACF</p>
+      <h1>Outils, fonctionnalités<br>et installation</h1>
+      <p>21 outils détaillés : 9 créations NACF, 9 outils actifs utilisés et 3 outils en évaluation. Chaque fiche indique ce que l’outil fait, comment l’installer ou le lancer, et ce qu’il ne faut pas en attendre.</p>
+      <div class="tool-toolbar">
+        <label class="search-box">
+          <span>Rechercher un outil</span>
+          <input id="tool-search" type="search" placeholder="Ex. Tor, réseau, OSINT, SOC…" autocomplete="off">
+        </label>
+        <div class="filter-row" role="group" aria-label="Filtrer les outils">
+          <button type="button" class="filter active" data-filter="all">Tous</button>
+          <button type="button" class="filter" data-filter="nacf">Créations NACF</button>
+          <button type="button" class="filter" data-filter="arsenal">Arsenal utilisé</button>
+          <button type="button" class="filter" data-filter="evaluation">Évaluation</button>
+        </div>
+        <p id="tool-count" class="tool-count" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="section warning compact-warning">
+      <div class="warning-icon" aria-hidden="true">!</div>
+      <div>
+        <h2>Autorisation écrite obligatoire</h2>
+        <p>Scanners, proxies, honeypots et outils OSINT doivent rester dans un laboratoire, sur tes propres systèmes ou dans un périmètre écrit autorisé.</p>
+      </div>
+    </section>
+    
+        <section class="section tool-section" data-section="nacf">
+          <div class="section-heading">
+            <p class="eyebrow">// OUTILS CRÉÉS PAR NACF</p>
+            <h2>Outils créés par NACF</h2>
+            <p>Projets conçus pour l’audit, la détection, la confidentialité et la sensibilisation. Seul ANON227 est actuellement téléchargeable publiquement ; les autres sont présentés honnêtement selon leur état.</p>
+          </div>
+          <div class="tool-list">
+    <article class="tool-card" id="anon227-pro" data-group="nacf" data-search="anon227 pro confidentialité application bureau native qui route le tcp et le dns du système via tor, avec kill switch nftables et restauration réseau à la fermeture. globe du circuit toi → guard → middle → exit choix du pays de sortie et bridges personnels profils osint, ctf, navigation, strict et personnalisé test de fuites, historique local et rapports html/pdf avec ip masquées aucun daemon : arrêt propre et restauration du réseau">
+      <div class="tool-top">
+        <span class="category">Confidentialité</span>
+        <span class="status status-public">Public — téléchargeable</span>
+      </div>
+      <h3>ANON227 Pro <small>v1.3.8</small></h3>
+      <p>Application bureau native qui route le TCP et le DNS du système via Tor, avec kill switch nftables et restauration réseau à la fermeture.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Globe du circuit TOI → Guard → Middle → Exit</li><li>Choix du pays de sortie et bridges personnels</li><li>Profils OSINT, CTF, Navigation, Strict et Personnalisé</li><li>Test de fuites, historique local et rapports HTML/PDF avec IP masquées</li><li>Aucun daemon : arrêt propre et restauration du réseau</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Ubuntu / Debian amd64 · GTK4 · Tor · nftables · PolicyKit</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>sudo apt install ./ANON227_1.3.8_amd64.deb
+# Puis lancer ANON227 depuis le menu Applications</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">UDP et IPv6 publics bloqués pendant la protection. Tor ralentit la navigation, certains sites bloquent ses sorties et un compte connecté reste identifiable. Kali n’est pas encore testé.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/Life-Is-Nothing/ANON227/releases/tag/v1.3.8" target="_blank" rel="noopener">Télécharger la Release</a><a class="button button-ghost" href="https://github.com/Life-Is-Nothing/ANON227" target="_blank" rel="noopener">Code source</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="harmattan" data-group="nacf" data-search="harmattan audit réseau suite locale de reconnaissance et d’audit pour réseaux autorisés, pensée pour les petites structures et les environnements à ressources limitées. découverte arp et profils nmap topologie interactive et score de surface d’attaque corrélation cve et détection des changements capture de trafic, exports pcap/csv rapports html, pdf et docx avec logos nacf/client importables">
+      <div class="tool-top">
+        <span class="category">Audit réseau</span>
+        <span class="status status-project">Projet NACF — accès sur demande</span>
+      </div>
+      <h3>HARMATTAN <small>v3.23.8</small></h3>
+      <p>Suite locale de reconnaissance et d’audit pour réseaux autorisés, pensée pour les petites structures et les environnements à ressources limitées.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Découverte ARP et profils Nmap</li><li>Topologie interactive et score de surface d’attaque</li><li>Corrélation CVE et détection des changements</li><li>Capture de trafic, exports PCAP/CSV</li><li>Rapports HTML, PDF et DOCX avec logos NACF/client importables</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux · Python/Flask · interface locale 127.0.0.1:8088</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>python3 -m venv venv
+venv/bin/pip install -r requirements.txt
+./harmattan.sh
+# Ouvrir http://127.0.0.1:8088/login</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Autorisation écrite obligatoire. Certaines fonctions exigent des privilèges réseau. Ne jamais exposer l’interface sur Internet et changer immédiatement le mot de passe initial.</p>
+            <div class="tool-links"></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="khamsin" data-group="nacf" data-search="khamsin audit réseau successeur expérimental d’harmattan pour la reconnaissance réseau locale et la visualisation des hôtes. scan arp avec scapy et persistance des hôtes scans nmap et file de tâches asynchrone progression en direct exports csv, xlsx, docx et pdf rôles, csrf, csp et limitation de débit">
+      <div class="tool-top">
+        <span class="category">Audit réseau</span>
+        <span class="status status-prototype">Prototype en validation</span>
+      </div>
+      <h3>KHAMSIN <small>v1.0</small></h3>
+      <p>Successeur expérimental d’Harmattan pour la reconnaissance réseau locale et la visualisation des hôtes.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Scan ARP avec Scapy et persistance des hôtes</li><li>Scans Nmap et file de tâches asynchrone</li><li>Progression en direct</li><li>Exports CSV, XLSX, DOCX et PDF</li><li>Rôles, CSRF, CSP et limitation de débit</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux · interface locale 127.0.0.1:8089</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Installation publique en cours de stabilisation.
+# Aucun paquet public validé pour le moment.</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Prototype non présenté comme téléchargeable. Usage local et autorisé uniquement ; la procédure d’installation doit encore être corrigée et testée de bout en bout.</p>
+            <div class="tool-links"></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="sahel-sentinel" data-group="nacf" data-search="sahel sentinel détection plateforme légère de détection, d’audit et de réponse aux incidents pour pme et ong d’afrique de l’ouest. inventaire du réseau local /24 alertes cartographiées mitre att&amp;ck corrélation cve, cvss, epss et kev leurres ssh/telnet basse interaction playbooks, sauvegarde chiffrée et rapports pdf/html/csv/json">
+      <div class="tool-top">
+        <span class="category">Détection</span>
+        <span class="status status-project">Projet NACF — présentation</span>
+      </div>
+      <h3>SAHEL SENTINEL <small>v1.4.8</small></h3>
+      <p>Plateforme légère de détection, d’audit et de réponse aux incidents pour PME et ONG d’Afrique de l’Ouest.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Inventaire du réseau local /24</li><li>Alertes cartographiées MITRE ATT&amp;CK</li><li>Corrélation CVE, CVSS, EPSS et KEV</li><li>Leurres SSH/Telnet basse interaction</li><li>Playbooks, sauvegarde chiffrée et rapports PDF/HTML/CSV/JSON</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Python 3, bibliothèque standard · interface locale 127.0.0.1:8090</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>cd sahel-sentinel
+./sentinel.sh
+# Ou : python3 sentinel.py
+# Ouvrir http://127.0.0.1:8090</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Découverte limitée au réseau local /24. Les estimations et indications de conformité ne remplacent pas un audit certifié. Autorisation écrite requise.</p>
+            <div class="tool-links"></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="sahel-soc" data-group="nacf" data-search="sahel soc soc centre d’opérations de sécurité local alimenté par cowrie, harmattan, sentinel et les journaux du système. incidents et sessions cowrie regroupées cartes géographiques réelles natural earth règles sigma en français et corrélation mitre playbooks avec approbation humaine rôles, 2fa totp, sauvegardes chiffrées et rapports">
+      <div class="tool-top">
+        <span class="category">SOC</span>
+        <span class="status status-project">Projet NACF — présentation</span>
+      </div>
+      <h3>SAHEL SOC <small>v1.3.1</small></h3>
+      <p>Centre d’opérations de sécurité local alimenté par Cowrie, Harmattan, SENTINEL et les journaux du système.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Incidents et sessions Cowrie regroupées</li><li>Cartes géographiques réelles Natural Earth</li><li>Règles Sigma en français et corrélation MITRE</li><li>Playbooks avec approbation humaine</li><li>Rôles, 2FA TOTP, sauvegardes chiffrées et rapports</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Python 3 · SQLite locale · interface 127.0.0.1:8091</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>./soc.sh
+# Ouvrir http://127.0.0.1:8091</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Ce n’est pas un EDR. L’agent lit des journaux locaux et ne scanne pas le réseau. Aucune action système n’est automatique sans approbation.</p>
+            <div class="tool-links"></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="sahel-spider" data-group="nacf" data-search="sahel spider reconnaissance reconnaissance de domaines en français, adaptée au niger et à l’afrique de l’ouest. 38 modules de reconnaissance phishing mobile money et typosquatting usurpation de marque et surveillance score transparent et cartes réelles historique, comparaison, rapports pdf/json et résumé en haoussa">
+      <div class="tool-top">
+        <span class="category">Reconnaissance</span>
+        <span class="status status-project">Projet NACF — présentation</span>
+      </div>
+      <h3>SAHEL SPIDER <small>v1.0.0</small></h3>
+      <p>Reconnaissance de domaines en français, adaptée au Niger et à l’Afrique de l’Ouest.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>38 modules de reconnaissance</li><li>Phishing Mobile Money et typosquatting</li><li>Usurpation de marque et surveillance</li><li>Score transparent et cartes réelles</li><li>Historique, comparaison, rapports PDF/JSON et résumé en haoussa</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux / Python · interface locale 127.0.0.1:8092 · CLI</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+./sahel-spider.sh
+# Ouvrir http://127.0.0.1:8092</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Domaines autorisés par écrit uniquement. La géolocalisation IP reste approximative et un CDN peut masquer l’origine. Basé sur KUMO de karim852 — licence MIT.</p>
+            <div class="tool-links"></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="sahel-moon" data-group="nacf" data-search="sahel moon pentest web pentest web léger et non destructif, assisté par agents et ia locale optionnelle. reconnaissance web, en-têtes, cookies et cors tls, endpoints sensibles, api, graphql et swagger secrets javascript masqués et technologies cms surface phishing mobile money graphe de chemins d’attaque et rapports pdf/json/markdown">
+      <div class="tool-top">
+        <span class="category">Pentest web</span>
+        <span class="status status-project">Projet NACF — présentation</span>
+      </div>
+      <h3>SAHEL MOON <small>v1.0.0</small></h3>
+      <p>Pentest web léger et non destructif, assisté par agents et IA locale optionnelle.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Reconnaissance web, en-têtes, cookies et CORS</li><li>TLS, endpoints sensibles, API, GraphQL et Swagger</li><li>Secrets JavaScript masqués et technologies CMS</li><li>Surface phishing Mobile Money</li><li>Graphe de chemins d’attaque et rapports PDF/JSON/Markdown</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Ubuntu/Linux léger · Python · interface locale 127.0.0.1:8093</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>unzip SAHEL-MOON-v1.0.0.zip -d ~/sahel-moon
+cd ~/sahel-moon
+./sahel-moon.sh
+# Ouvrir http://127.0.0.1:8093</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Laboratoire local ou cible autorisée par écrit uniquement. Pas d’exploit destructeur, de persistance ni d’extraction de données.</p>
+            <div class="tool-links"></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="cybersens" data-group="nacf" data-search="cybersens sensibilisation sensibilisation des employés de pme et d’ong par simulations contrôlées et formations adaptées au contexte africain. scénarios e-mail et whatsapp phishing et arnaques mobile money double approbation avant campagne page de formation après interaction suivi des résultats et rapports pdf">
+      <div class="tool-top">
+        <span class="category">Sensibilisation</span>
+        <span class="status status-service">Service NACF — démo sur demande</span>
+      </div>
+      <h3>CyberSens <small>SaaS en développement</small></h3>
+      <p>Sensibilisation des employés de PME et d’ONG par simulations contrôlées et formations adaptées au contexte africain.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Scénarios e-mail et WhatsApp</li><li>Phishing et arnaques Mobile Money</li><li>Double approbation avant campagne</li><li>Page de formation après interaction</li><li>Suivi des résultats et rapports PDF</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Service web/SaaS · démonstration contrôlée</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Service hébergé : aucune installation publique.
+# Démonstration uniquement sur demande et périmètre écrit.</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Aucun envoi réel sans autorisation écrite, périmètre défini et double approbation. CyberSens ne collecte jamais de mots de passe.</p>
+            <div class="tool-links"></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="netmap" data-group="nacf" data-search="netmap cartographie observatoire et cartographie de réseau local avec interface web temps réel. découverte et empreinte des appareils scans de ports par profils empreinte web/tls et corrélation cve score de risque, topologie et historique exports html, csv, markdown et json">
+      <div class="tool-top">
+        <span class="category">Cartographie</span>
+        <span class="status status-prototype">Prototype en validation</span>
+      </div>
+      <h3>Netmap <small>2.0.0</small></h3>
+      <p>Observatoire et cartographie de réseau local avec interface web temps réel.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Découverte et empreinte des appareils</li><li>Scans de ports par profils</li><li>Empreinte web/TLS et corrélation CVE</li><li>Score de risque, topologie et historique</li><li>Exports HTML, CSV, Markdown et JSON</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Python ≥ 3.10 · interface locale 127.0.0.1:8471</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>python3 -m pip install .
+./netmap serve
+# Variante capture/ARP : python3 -m pip install .[full]</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Prototype en revalidation avec données réelles. Autorisation écrite obligatoire ; certaines fonctions demandent des privilèges élevés.</p>
+            <div class="tool-links"></div>
+          </div>
+        </div>
+    </article></div>
+        </section>
+        <section class="section tool-section" data-section="arsenal">
+          <div class="section-heading">
+            <p class="eyebrow">// ARSENAL UTILISÉ</p>
+            <h2>Arsenal utilisé</h2>
+            <p>Outils tiers réellement utilisés dans le travail quotidien, le laboratoire et le durcissement.</p>
+          </div>
+          <div class="tool-list">
+    <article class="tool-card" id="burp-suite-community" data-group="arsenal" data-search="burp suite community pentest web proxy d’interception http/https pour tester manuellement les applications web autorisées. interception et modification des requêtes repeater, historique et comparaison de réponses decoder et analyse des sessions vérification authentification/autorisation preuves techniques pour rapports">
+      <div class="tool-top">
+        <span class="category">Pentest web</span>
+        <span class="status status-used">Utilisé</span>
+      </div>
+      <h3>Burp Suite Community <small>Outil principal web</small></h3>
+      <p>Proxy d’interception HTTP/HTTPS pour tester manuellement les applications web autorisées.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Interception et modification des requêtes</li><li>Repeater, historique et comparaison de réponses</li><li>Decoder et analyse des sessions</li><li>Vérification authentification/autorisation</li><li>Preuves techniques pour rapports</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS · installateur PortSwigger</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># 1. Télécharger l’installateur Linux x64 officiel
+# 2. Vérifier son SHA-256 sur la page PortSwigger
+chmod +x ./&lt;installateur-burp-linux&gt;
+./&lt;installateur-burp-linux&gt;</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">La version Community ne remplace pas toutes les fonctions automatisées de Professional. Tester uniquement les applications et périmètres autorisés.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://portswigger.net/burp/downloads" target="_blank" rel="noopener">Téléchargement officiel</a><a class="button button-ghost" href="https://portswigger.net/burp/documentation/desktop/getting-started/download-and-install" target="_blank" rel="noopener">Documentation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="nmap" data-group="arsenal" data-search="nmap réseau découverte d’hôtes, ports, services et versions pour cartographier une surface d’exposition autorisée. découverte d’hôtes détection de ports et services identification de versions scripts nse comparaison avant/après durcissement">
+      <div class="tool-top">
+        <span class="category">Réseau</span>
+        <span class="status status-used">Utilisé</span>
+      </div>
+      <h3>Nmap <small>Audit réseau</small></h3>
+      <p>Découverte d’hôtes, ports, services et versions pour cartographier une surface d’exposition autorisée.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Découverte d’hôtes</li><li>Détection de ports et services</li><li>Identification de versions</li><li>Scripts NSE</li><li>Comparaison avant/après durcissement</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>sudo apt update
+sudo apt install nmap
+nmap --version</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Un port ouvert ne prouve pas une vulnérabilité. Utiliser un rythme prudent et uniquement sur des cibles autorisées.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://nmap.org/" target="_blank" rel="noopener">Site officiel</a><a class="button button-ghost" href="https://nmap.org/book/inst-linux.html" target="_blank" rel="noopener">Installation Linux</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="wireshark" data-group="arsenal" data-search="wireshark forensique réseau capture et analyse de paquets pour comprendre le comportement réel d’un service ou diagnostiquer un réseau. suivi de conversations tcp/udp diagnostic dns, dhcp, tls et http filtres d’affichage avancés investigation d’anomalies preuves techniques en laboratoire">
+      <div class="tool-top">
+        <span class="category">Forensique réseau</span>
+        <span class="status status-used">Utilisé</span>
+      </div>
+      <h3>Wireshark <small>Analyse réseau</small></h3>
+      <p>Capture et analyse de paquets pour comprendre le comportement réel d’un service ou diagnostiquer un réseau.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Suivi de conversations TCP/UDP</li><li>Diagnostic DNS, DHCP, TLS et HTTP</li><li>Filtres d’affichage avancés</li><li>Investigation d’anomalies</li><li>Preuves techniques en laboratoire</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>sudo apt update
+sudo apt install wireshark
+sudo usermod -aG wireshark &quot;$USER&quot;
+# Fermer puis rouvrir la session</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Les captures peuvent contenir des données sensibles. Capturer seulement avec autorisation, filtrer tôt et protéger les fichiers PCAPNG.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://www.wireshark.org/download.html" target="_blank" rel="noopener">Téléchargement officiel</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="tor" data-group="arsenal" data-search="tor réseau acheminement du trafic configuré à travers des circuits tor guard, middle et exit, avec bridges si nécessaire. réduction de l’exposition de l’ip réelle circuits à trois relais bridges et transports enfichables base technique d’anon227 tests de fuites ip/dns">
+      <div class="tool-top">
+        <span class="category">Réseau</span>
+        <span class="status status-used">Utilisé</span>
+      </div>
+      <h3>Tor <small>Confidentialité</small></h3>
+      <p>Acheminement du trafic configuré à travers des circuits Tor Guard, Middle et Exit, avec bridges si nécessaire.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Réduction de l’exposition de l’IP réelle</li><li>Circuits à trois relais</li><li>Bridges et transports enfichables</li><li>Base technique d’ANON227</li><li>Tests de fuites IP/DNS</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS, Android</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Suivre le dépôt officiel du Tor Project pour ta distribution.
+# Sur Debian/Ubuntu, après ajout du dépôt officiel :
+sudo apt update
+sudo apt install tor deb.torproject.org-keyring</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Tor ne rend pas automatiquement tout le système anonyme. Une application mal configurée peut contourner Tor ou fuiter le DNS.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://support.torproject.org/little-t-tor/getting-started/installing/" target="_blank" rel="noopener">Guide officiel</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="cowrie" data-group="arsenal" data-search="cowrie détection honeypot ssh/telnet qui journalise les tentatives, commandes et sessions dans un faux environnement isolé. faux shell interactif journal des authentifications et commandes collecte d’indicateurs d’attaque alimentation de sahel soc apprentissage des techniques automatisées">
+      <div class="tool-top">
+        <span class="category">Détection</span>
+        <span class="status status-used">Utilisé</span>
+      </div>
+      <h3>Cowrie <small>Honeypot</small></h3>
+      <p>Honeypot SSH/Telnet qui journalise les tentatives, commandes et sessions dans un faux environnement isolé.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Faux shell interactif</li><li>Journal des authentifications et commandes</li><li>Collecte d’indicateurs d’attaque</li><li>Alimentation de SAHEL SOC</li><li>Apprentissage des techniques automatisées</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux · Python · utilisateur dédié non-root</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>sudo apt update
+sudo apt install python3-venv build-essential libssl-dev libffi-dev
+# Créer un utilisateur dédié, puis dans son compte :
+python3 -m venv cowrie-env
+source cowrie-env/bin/activate
+python -m pip install cowrie
+cowrie init
+cowrie start</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Isoler le honeypot, ne jamais le lancer en root et traiter tout fichier téléchargé par un attaquant comme potentiellement malveillant.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://docs.cowrie.org/en/latest/INSTALL.html" target="_blank" rel="noopener">Documentation officielle</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="ufw" data-group="arsenal" data-search="ufw durcissement interface simple de gestion du pare-feu linux pour réduire la surface exposée d’une machine. politiques par défaut règles par port, protocole et source profils d’applications contrôle des services locaux durcissement de poste ubuntu">
+      <div class="tool-top">
+        <span class="category">Durcissement</span>
+        <span class="status status-used">Utilisé</span>
+      </div>
+      <h3>UFW <small>Pare-feu</small></h3>
+      <p>Interface simple de gestion du pare-feu Linux pour réduire la surface exposée d’une machine.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Politiques par défaut</li><li>Règles par port, protocole et source</li><li>Profils d’applications</li><li>Contrôle des services locaux</li><li>Durcissement de poste Ubuntu</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Ubuntu / Debian</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>sudo apt update
+sudo apt install ufw
+sudo ufw status verbose
+# Autoriser d’abord le vrai port SSH avant activation à distance</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Une mauvaise règle peut couper l’accès distant. UFW ne remplace ni les mises à jour ni l’authentification forte.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://documentation.ubuntu.com/security/security-features/network/firewall" target="_blank" rel="noopener">Documentation Ubuntu</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="fail2ban" data-group="arsenal" data-search="fail2ban durcissement surveillance des journaux et bannissement temporaire des adresses qui multiplient les échecs d’authentification. détection des échecs répétés bannissement temporaire par pare-feu protection ssh réglages locaux séparés complément aux clés ssh et au mfa">
+      <div class="tool-top">
+        <span class="category">Durcissement</span>
+        <span class="status status-used">Utilisé</span>
+      </div>
+      <h3>Fail2Ban <small>Anti-brute-force</small></h3>
+      <p>Surveillance des journaux et bannissement temporaire des adresses qui multiplient les échecs d’authentification.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Détection des échecs répétés</li><li>Bannissement temporaire par pare-feu</li><li>Protection SSH</li><li>Réglages locaux séparés</li><li>Complément aux clés SSH et au MFA</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux · systemd · nftables/iptables</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>sudo apt update
+sudo apt install fail2ban nftables python3-systemd
+sudo systemctl enable --now fail2ban
+sudo fail2ban-client -t
+sudo fail2ban-client status</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Ne bloque pas une attaque très distribuée et peut bannir l’administrateur si mal réglé. Il complète les clés SSH, le MFA et les mises à jour.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/fail2ban/fail2ban/wiki/How-to-install-fail2ban-packages" target="_blank" rel="noopener">Guide d’installation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="opencode" data-group="arsenal" data-search="opencode développement agent ia de programmation dans le terminal pour explorer, corriger et prototyper du code sous contrôle humain. lecture et modification de code aide au débogage génération de scripts exploration de projets prototypage rapide">
+      <div class="tool-top">
+        <span class="category">Développement</span>
+        <span class="status status-used">Utilisé</span>
+      </div>
+      <h3>OpenCode <small>Agent de code</small></h3>
+      <p>Agent IA de programmation dans le terminal pour explorer, corriger et prototyper du code sous contrôle humain.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Lecture et modification de code</li><li>Aide au débogage</li><li>Génération de scripts</li><li>Exploration de projets</li><li>Prototypage rapide</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, macOS, Windows/WSL</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Vérifier d’abord la version déjà installée.
+# Installation officielle actuelle :
+curl -fsSL https://opencode.ai/v2/install | bash</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Selon le fournisseur, prompts et code peuvent quitter la machine. Ne jamais ouvrir un dossier contenant clés, mots de passe ou données client sans contrôle du périmètre.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://opencode.ai/docs" target="_blank" rel="noopener">Documentation officielle</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="agentic-bug-hunter" data-group="arsenal" data-search="agentic bug hunter bug bounty assistant ia en ligne de commande pour structurer reconnaissance, validation et rapport dans un périmètre autorisé. reconnaissance assistée recherche de vulnérabilités validation des résultats préparation de rapports mode standalone avec fournisseur llm">
+      <div class="tool-top">
+        <span class="category">Bug bounty</span>
+        <span class="status status-used">Utilisé en labo</span>
+      </div>
+      <h3>Agentic Bug Hunter <small>Standalone</small></h3>
+      <p>Assistant IA en ligne de commande pour structurer reconnaissance, validation et rapport dans un périmètre autorisé.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Reconnaissance assistée</li><li>Recherche de vulnérabilités</li><li>Validation des résultats</li><li>Préparation de rapports</li><li>Mode standalone avec fournisseur LLM</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux · Python · fournisseur LLM configurable</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>git clone https://github.com/Awarexone/Agentic-Bug-Hunter.git
+cd Agentic-Bug-Hunter
+./install.sh --agent standalone
+bughunter setup
+bughunter help</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Un résultat IA n’est pas une preuve : reproduire et valider manuellement. Laboratoire, programme de bug bounty ou autorisation écrite uniquement.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/Awarexone/Agentic-Bug-Hunter" target="_blank" rel="noopener">Dépôt officiel</a></div>
+          </div>
+        </div>
+    </article></div>
+        </section>
+        <section class="section tool-section" data-section="evaluation">
+          <div class="section-heading">
+            <p class="eyebrow">// VEILLE ET ÉVALUATION</p>
+            <h2>Veille et évaluation</h2>
+            <p>Outils en essai ou étudiés. Ils ne sont pas présentés comme maîtrisés ni utilisés en mission.</p>
+          </div>
+          <div class="tool-list">
+    <article class="tool-card" id="stalker-search" data-group="evaluation" data-search="stalker-search osint défensif scanner osint local pour rechercher l’exposition publique associée à un nom, un e-mail ou un téléphone. profils et documents publics google dorks et api publiques auto-audit d’empreinte numérique interface locale pistes à vérifier manuellement">
+      <div class="tool-top">
+        <span class="category">OSINT défensif</span>
+        <span class="status status-prototype">Essai en cours</span>
+      </div>
+      <h3>Stalker-Search <small>En évaluation</small></h3>
+      <p>Scanner OSINT local pour rechercher l’exposition publique associée à un nom, un e-mail ou un téléphone.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Profils et documents publics</li><li>Google dorks et API publiques</li><li>Auto-audit d’empreinte numérique</li><li>Interface locale</li><li>Pistes à vérifier manuellement</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux x64 · Rust / binaire de Release</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Option légère : binaire Linux x64 depuis les Releases
+chmod +x ./stalker-search-linux-x86_64
+./stalker-search-linux-x86_64
+# Interface locale annoncée : http://127.0.0.1:7878</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Les identifiants recherchés sont envoyés aux moteurs et API interrogés. Homonymes et faux positifs fréquents. Soi-même ou autorisation explicite uniquement.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/Venky7514/Stalker-Search" target="_blank" rel="noopener">Dépôt officiel</a><a class="button button-ghost" href="https://github.com/Venky7514/Stalker-Search/releases" target="_blank" rel="noopener">Releases</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="aliens-eye" data-group="evaluation" data-search="aliens_eye osint défensif scanner de noms d’utilisateur sur de nombreuses plateformes, avec corrélation et exports. recherche de pseudonymes détection assistée corrélation de profils exports json, csv, html et markdown audit d’empreinte numérique autorisé">
+      <div class="tool-top">
+        <span class="category">OSINT défensif</span>
+        <span class="status status-prototype">Essai en cours</span>
+      </div>
+      <h3>Aliens_eye <small>En évaluation</small></h3>
+      <p>Scanner de noms d’utilisateur sur de nombreuses plateformes, avec corrélation et exports.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Recherche de pseudonymes</li><li>Détection assistée</li><li>Corrélation de profils</li><li>Exports JSON, CSV, HTML et Markdown</li><li>Audit d’empreinte numérique autorisé</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux · Python · environnement virtuel</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>python3 -m venv ~/.venvs/aliens-eye
+source ~/.venvs/aliens-eye/bin/activate
+python -m pip install --upgrade pip
+python -m pip install aliens-eye
+aliens_eye --help</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Un profil trouvé ne prouve pas son propriétaire. Vérifier chaque résultat et respecter les conditions des plateformes.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/arxhr007/Aliens_eye" target="_blank" rel="noopener">Dépôt officiel</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card" id="robin" data-group="evaluation" data-search="robin osint dark web outil osint dark web assisté par llm : reformulation de requête, recherche via tor, filtrage et synthèse. requêtes améliorées par llm moteurs dark web via tor filtrage des résultats synthèse d’enquête pistes de suivi et mode mcp">
+      <div class="tool-top">
+        <span class="category">OSINT dark web</span>
+        <span class="status status-prototype">Non installé</span>
+      </div>
+      <h3>Robin <small>Veille technologique</small></h3>
+      <p>Outil OSINT dark web assisté par LLM : reformulation de requête, recherche via Tor, filtrage et synthèse.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Requêtes améliorées par LLM</li><li>Moteurs dark web via Tor</li><li>Filtrage des résultats</li><li>Synthèse d’enquête</li><li>Pistes de suivi et mode MCP</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Docker · Tor · clé API LLM ou modèle local</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>docker pull apurvsg/robin:latest
+# Préparer un .env local, puis lancer en local uniquement :
+docker run --rm -v &quot;$(pwd)/.env:/app/.env&quot; \
+  --add-host=host.docker.internal:host-gateway \
+  -p 127.0.0.1:8501:8501 apurvsg/robin:latest</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Non installé et non utilisé en mission. Les appels au fournisseur LLM partent directement et peuvent contenir des requêtes sensibles. Vérifier indépendamment toute source.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/apurvsinghgautam/robin" target="_blank" rel="noopener">Dépôt officiel</a></div>
+          </div>
+        </div>
+    </article></div>
+        </section>
+    <p id="no-results" class="no-results" hidden>Aucun outil ne correspond à cette recherche.</p>
+    
+  </main>
+  
+<footer class="site-footer">
+  <div>
+    <strong>NACF — Niger Anonymous Cyber Force</strong>
+    <p>Protéger. Détecter. Répondre.</p>
+  </div>
+  <nav aria-label="Liens de pied de page">
+    <a href="../tools/index.html">Arsenal</a>
+    <a href="../legal.html">Cadre légal</a>
+    <a href="https://github.com/Life-Is-Nothing/NACF" target="_blank" rel="noopener">Dépôt NACF</a>
+    <a href="https://t.me/LifIsNothing" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+  <p class="copyright">© <span data-year></span> NACF · Life-Is-Nothing · Niamey, Niger</p>
+</footer>
+
+</body>
+</html>
