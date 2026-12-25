@@ -244,12 +244,97 @@ TOOLS = [
          install="# Installer Invoke-AtomicRedTeam depuis le dépôt officiel\n# Choisir un test ATT&CK, lire son code, puis l’exécuter\n# uniquement dans une VM de laboratoire isolée",
          limits="Certains tests modifient le système ou simulent des actions malveillantes. Snapshot, isolation et autorisation obligatoires.",
          links=[("Dépôt officiel", "https://github.com/redcanaryco/atomic-red-team"), ("Documentation", "https://atomicredteam.io/")]),
+
+    dict(group="reference", name="Lynis", version="Audit Linux", category="Durcissement", status="Référence recommandée", tone="service",
+         summary="Audit de sécurité et de conformité Linux, macOS et Unix sans agent : SSH, noyau, services, permissions et durcissement.",
+         features=["Audit système sans agent", "Contrôles SSH et noyau", "Permissions et services", "Indice de durcissement", "Conseils de correction"],
+         platform="Linux, macOS, Unix · très léger",
+         install="sudo apt update\nsudo apt install lynis\nsudo lynis audit system",
+         limits="Ne corrige rien automatiquement. Lire chaque avertissement dans son contexte avant de modifier un serveur.",
+         links=[("Dépôt officiel", "https://github.com/CISOfy/lynis"), ("Documentation", "https://cisofy.com/lynis/")]),
+    dict(group="reference", name="osquery", version="SQL endpoint", category="Visibilité endpoint", status="Référence recommandée", tone="service",
+         summary="Interroge un poste ou un serveur comme une base SQL : processus, ports, utilisateurs, logiciels, connexions et persistance.",
+         features=["Requêtes SQL système", "Processus et ports ouverts", "Utilisateurs et logiciels", "Détection de persistance", "Packs de requêtes planifiées"],
+         platform="Linux, Windows, macOS · léger à moyen",
+         install="# Installer le paquet officiel osquery pour ton OS\nosqueryi\nSELECT pid, name, path FROM processes LIMIT 10;",
+         limits="Ce n’est pas un EDR. Des requêtes trop fréquentes peuvent charger la machine ; tester les packs avant déploiement.",
+         links=[("Dépôt officiel", "https://github.com/osquery/osquery"), ("Documentation", "https://osquery.readthedocs.io/")]),
+    dict(group="reference", name="Hayabusa", version="EVTX + Sigma", category="DFIR Windows", status="Référence recommandée", tone="service",
+         summary="Analyse rapide des journaux Windows EVTX avec règles Sigma et génération de chronologies d’incident.",
+         features=["Analyse EVTX rapide", "Règles Sigma intégrées", "Timeline DFIR", "Sorties CSV/JSON", "Binaire Rust léger"],
+         platform="Windows, Linux, macOS · binaire léger",
+         install="# Télécharger la release officielle Hayabusa\nhayabusa csv-timeline -d <dossier-evtx> -o timeline.csv",
+         limits="La qualité dépend des journaux collectés. Vérifier les conditions de licence avant redistribution ou intégration commerciale.",
+         links=[("Dépôt officiel", "https://github.com/Yamato-Security/hayabusa")]),
+    dict(group="reference", name="Trivy", version="CVE + SBOM", category="Conteneurs et dépendances", status="Référence recommandée", tone="service",
+         summary="Scanner de vulnérabilités pour images Docker, systèmes de fichiers, dépôts, dépendances, IaC, Kubernetes et SBOM.",
+         features=["Images et conteneurs", "Dépendances et CVE", "Secrets et mauvaises configurations", "IaC et Kubernetes", "Génération SBOM"],
+         platform="Linux, Windows, macOS · CLI",
+         install="# Installer Trivy depuis la documentation officielle\ntrivy fs .\ntrivy image <image>:<tag>",
+         limits="La base de vulnérabilités demande disque et mises à jour. Trier les CVE selon l’exposition réelle, pas seulement le score.",
+         links=[("Dépôt officiel", "https://github.com/aquasecurity/trivy"), ("Documentation", "https://trivy.dev/")]),
+    dict(group="reference", name="Semgrep", version="SAST", category="Sécurité du code", status="Référence recommandée", tone="service",
+         summary="Analyse statique rapide pour repérer les motifs dangereux dans le code avant publication ou livraison client.",
+         features=["Règles de sécurité lisibles", "Nombreux langages", "Analyse locale rapide", "Intégration CI", "Règles personnalisées"],
+         platform="Linux, Windows, macOS · Python/CLI",
+         install="python3 -m pip install semgrep\nsemgrep scan --config auto .",
+         limits="La Community Edition a des limites d’analyse inter-fichiers et les règles communautaires ont leur propre licence. Vérifier les faux positifs.",
+         links=[("Dépôt officiel", "https://github.com/semgrep/semgrep"), ("Documentation", "https://semgrep.dev/docs/")]),
+    dict(group="reference", name="TruffleHog", version="Secrets", category="Sécurité du code", status="Référence recommandée", tone="service",
+         summary="Détecte les secrets oubliés dans Git, les fichiers, les images et les stockages, avec classification des résultats.",
+         features=["Scan Git et fichiers", "Détection de clés et tokens", "Classification des secrets", "Vérification optionnelle", "Sorties exploitables en CI"],
+         platform="Linux, Windows, macOS · CLI léger",
+         install="# Installer la release officielle TruffleHog\ntrufflehog git file://. --no-verification",
+         limits="La vérification active contacte les API des fournisseurs. Commencer sans vérification et ne jamais publier un secret trouvé : le révoquer.",
+         links=[("Dépôt officiel", "https://github.com/trufflesecurity/trufflehog")]),
+    dict(group="reference", name="OWASP Amass", version="Surface d’attaque", category="OSINT défensif", status="Référence recommandée", tone="service",
+         summary="Cartographie la surface d’attaque externe : domaines, sous-domaines, actifs et relations entre eux.",
+         features=["Énumération de sous-domaines", "Cartographie d’actifs", "Sources OSINT multiples", "Relations DNS et certificats", "Suivi de surface exposée"],
+         platform="Linux, Windows, macOS · moyen",
+         install="# Installer la release officielle OWASP Amass\namass enum -passive -d exemple.ne",
+         limits="Certaines sources demandent des clés API. La reconnaissance active exige une autorisation écrite et peut déclencher des alertes.",
+         links=[("Dépôt officiel", "https://github.com/owasp-amass/amass")]),
+    dict(group="reference", name="Prowler", version="Cloud posture", category="Cloud", status="Référence recommandée", tone="service",
+         summary="Audit de posture et conformité cloud sur AWS, Azure, GCP, Kubernetes et Microsoft 365.",
+         features=["Contrôles CIS et NIST", "AWS, Azure et GCP", "Kubernetes et Microsoft 365", "Rapports de conformité", "CLI ou tableau de bord"],
+         platform="CLI légère · dashboard serveur plus lourd",
+         install="python3 -m pip install prowler\nprowler aws --profile audit-readonly",
+         limits="Utiliser uniquement des identifiants cloud en lecture seule. Le dashboard local est plus lourd que la CLI.",
+         links=[("Dépôt officiel", "https://github.com/prowler-cloud/prowler"), ("Documentation", "https://docs.prowler.com/")]),
+    dict(group="reference", name="Certipy", version="AD CS", category="Active Directory", status="Référence recommandée", tone="service",
+         summary="Audit des mauvaises configurations Active Directory Certificate Services et des chemins d’abus ESC.",
+         features=["Énumération AD CS", "Détection ESC1 à ESC17", "Analyse des modèles de certificats", "Complément à BloodHound", "Rapports d’audit"],
+         platform="Linux/Windows · Python léger",
+         install="python3 -m pip install certipy-ad\ncertipy find -u <utilisateur> -p <mot-de-passe> -dc-ip <ip-dc>",
+         limits="Outil offensif et défensif : laboratoire ou audit Active Directory explicitement autorisé uniquement.",
+         links=[("Dépôt officiel", "https://github.com/ly4k/Certipy")]),
+    dict(group="reference", name="Falco", version="Runtime security", category="Conteneurs", status="Référence recommandée", tone="service",
+         summary="Détection runtime Linux, conteneurs et Kubernetes via événements noyau et eBPF.",
+         features=["Shell dans un conteneur", "Montages sensibles", "Processus anormaux", "Règles de détection", "Alertes temps réel"],
+         platform="Serveur Linux/Kubernetes · privilèges requis",
+         install="# Déployer Falco selon la documentation officielle\n# Tester d’abord sur un serveur de laboratoire",
+         limits="Demande compatibilité noyau/eBPF, privilèges et réglage des règles pour limiter bruit et charge CPU. Pas un outil de poste quotidien.",
+         links=[("Dépôt officiel", "https://github.com/falcosecurity/falco"), ("Documentation", "https://falco.org/docs/")]),
+    dict(group="reference", name="DFIR-IRIS", version="Case management", category="Réponse à incident", status="Référence recommandée", tone="service",
+         summary="Gestion collaborative des cas d’incident : chronologie, IOC, preuves, tâches et rapports.",
+         features=["Dossiers d’incident", "Chronologie partagée", "IOC et preuves", "Tâches d’investigation", "Rapports collaboratifs"],
+         platform="Serveur Docker · réseau privé",
+         install="# Déployer DFIR-IRIS avec Docker Compose officiel\n# Héberger sur serveur privé avec sauvegardes",
+         limits="Trop lourd pour un PC de 3,6 Go RAM en usage confortable. Sauvegardes, accès privé et vérification de version obligatoires.",
+         links=[("Dépôt officiel", "https://github.com/dfir-iris/iris-web")]),
+    dict(group="reference", name="Apache CALDERA", version="Purple team", category="Émulation d’adversaire", status="Référence recommandée", tone="service",
+         summary="Émulation d’adversaire et exercices purple team scénarisés, cartographiés MITRE ATT&CK.",
+         features=["Opérations scénarisées", "Techniques MITRE ATT&CK", "Validation des détections", "Exercices purple team", "Rapports d’opération"],
+         platform="Laboratoire isolé · 8 Go RAM recommandés",
+         install="# Installer Apache CALDERA dans une VM de laboratoire isolée\n# Ne jamais exposer le serveur sur Internet",
+         limits="Trop lourd pour le PC actuel et sensible : laboratoire isolé uniquement, jamais sur un réseau client sans cadre écrit très strict.",
+         links=[("Dépôt officiel", "https://github.com/apache/caldera")]),
 ]
 
 NAV = """
 <header class="site-header">
   <a class="brand" href="{root}index.html" aria-label="NACF — accueil">
-    <img src="{root}assets/nacf-emblem.jpg" alt="" width="46" height="46">
+    <img src="{root}assets/nacf-emblem.webp" alt="" width="46" height="46">
     <span><strong>NACF</strong><small>Niger Anonymous Cyber Force</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -302,8 +387,8 @@ def page(title, description, root, body, extra_class=""):
   <meta name="twitter:description" content="{escape(description)}">
   <meta name="twitter:image" content="https://life-is-nothing.github.io/NACF/assets/og-nacf.jpg">
   <link rel="canonical" href="https://life-is-nothing.github.io/NACF/">
-  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"NACF — Niger Anonymous Cyber Force","url":"https://life-is-nothing.github.io/NACF/","logo":"https://life-is-nothing.github.io/NACF/assets/nacf-emblem.jpg","sameAs":["https://github.com/Life-Is-Nothing","https://t.me/LifIsNothing"]}}</script>
-  <link rel="icon" href="{root}assets/nacf-emblem.jpg">
+  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"NACF — Niger Anonymous Cyber Force","url":"https://life-is-nothing.github.io/NACF/","logo":"https://life-is-nothing.github.io/NACF/assets/nacf-emblem.webp","sameAs":["https://github.com/Life-Is-Nothing","https://t.me/LifIsNothing"]}}</script>
+  <link rel="icon" href="{root}assets/nacf-emblem.webp">
   <link rel="stylesheet" href="{root}assets/style.css">
   <script src="{root}assets/app.js" defer></script>
 </head>
@@ -390,12 +475,12 @@ def home():
         <ul class="hero-points">
           <li>Usage autorisé uniquement</li>
           <li>Conçu pour machines légères</li>
-          <li>Français d’abord</li>
+          <li>Conçu au Niger</li>
         </ul>
         <div class="terminal-card" aria-label="Terminal NACF">
           <div class="terminal-bar"><span></span><span></span><span></span><strong>nacf@niamey: ~/arsenal</strong></div>
           <p><span class="prompt">$</span> <span class="typed" data-typed="protéger · détecter · répondre"></span><span class="caret"></span></p>
-          <p class="terminal-ok">[OK] 33 fiches outils · cadre autorisé · français d’abord</p>
+          <p class="terminal-ok">[OK] 45 fiches outils · cadre autorisé</p>
         </div>
       </div>
       <div class="hero-emblem">
@@ -404,7 +489,7 @@ def home():
         <span class="float-chip chip-one">SOC</span>
         <span class="float-chip chip-two">DFIR</span>
         <span class="float-chip chip-three">OSINT</span>
-        <img src="assets/nacf-emblem.jpg" alt="Emblème Niger Anonymous Cyber Force" width="900" height="900">
+        <img src="assets/nacf-emblem.webp" alt="Emblème Niger Anonymous Cyber Force" width="900" height="900">
         <p>PROTÉGER · DÉTECTER · RÉPONDRE</p>
       </div>
     </section>
@@ -413,7 +498,7 @@ def home():
 
     <section class="stats" aria-label="Chiffres du portfolio">
       <div><strong data-count="9">0</strong><span>projets NACF</span></div>
-      <div><strong data-count="33">0</strong><span>fiches outils détaillées</span></div>
+      <div><strong data-count="45">0</strong><span>fiches outils détaillées</span></div>
       <div><strong data-count="12">0</strong><span>références professionnelles</span></div>
       <div><strong data-count="1">0</strong><span>téléchargement public</span></div>
     </section>
@@ -433,7 +518,7 @@ def home():
         <p>Chaque projet répond à un besoin concret : voir le réseau, détecter les attaques, protéger la vie privée, sensibiliser les utilisateurs et produire des rapports exploitables.</p>
       </div>
       <div class="tool-grid">{featured}</div>
-      <p class="section-action"><a class="button button-ghost" href="tools/index.html">Voir les 33 outils détaillés</a></p>
+      <p class="section-action"><a class="button button-ghost" href="tools/index.html">Voir les 45 outils détaillés</a></p>
     </section>
 
 
@@ -444,12 +529,12 @@ def home():
         <p>Captures d’interface des projets NACF. Quand des données client ou sensibles ne doivent pas être publiées, la capture est explicitement étiquetée démonstration ou test.</p>
       </div>
       <div class="gallery-grid">
-        <figure class="shot-card reveal"><a href="assets/screenshots/anon227.jpg"><img src="assets/screenshots/anon227.jpg" alt="Interface ANON227 avec globe du circuit Tor" loading="lazy"></a><figcaption><strong>ANON227 Pro</strong><span>Aperçu d’interface v1.3 · données d’exemple</span></figcaption></figure>
-        <figure class="shot-card reveal"><a href="assets/screenshots/harmattan.jpg"><img src="assets/screenshots/harmattan.jpg" alt="Sommaire du rapport Harmattan" loading="lazy"></a><figcaption><strong>HARMATTAN</strong><span>Rapport d’audit · capture de démonstration</span></figcaption></figure>
-        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-soc.jpg"><img src="assets/screenshots/sahel-soc.jpg" alt="Tableau de bord SAHEL SOC" loading="lazy"></a><figcaption><strong>SAHEL SOC</strong><span>Supervision défensive · données de test</span></figcaption></figure>
-        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-spider.jpg"><img src="assets/screenshots/sahel-spider.jpg" alt="Tableau de bord SAHEL SPIDER" loading="lazy"></a><figcaption><strong>SAHEL SPIDER</strong><span>Reconnaissance autorisée · démonstration étiquetée</span></figcaption></figure>
-        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-moon.jpg"><img src="assets/screenshots/sahel-moon.jpg" alt="Tableau de bord SAHEL MOON" loading="lazy"></a><figcaption><strong>SAHEL MOON</strong><span>Audit web par agents · démonstration étiquetée</span></figcaption></figure>
-        <figure class="shot-card reveal"><a href="assets/screenshots/netmap.jpg"><img src="assets/screenshots/netmap.jpg" alt="Topologie réseau réelle dans Netmap" loading="lazy"></a><figcaption><strong>Netmap</strong><span>Capture réelle du réseau local · 13 décembre 2026</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/anon227.webp"><img src="assets/screenshots/anon227.webp" alt="Interface ANON227 avec globe du circuit Tor" loading="lazy"></a><figcaption><strong>ANON227 Pro</strong><span>Aperçu d’interface v1.3 · données d’exemple</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/harmattan.webp"><img src="assets/screenshots/harmattan.webp" alt="Sommaire du rapport Harmattan" loading="lazy"></a><figcaption><strong>HARMATTAN</strong><span>Rapport d’audit · capture de démonstration</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-soc.webp"><img src="assets/screenshots/sahel-soc.webp" alt="Tableau de bord SAHEL SOC" loading="lazy"></a><figcaption><strong>SAHEL SOC</strong><span>Supervision défensive · données de test</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-spider.webp"><img src="assets/screenshots/sahel-spider.webp" alt="Tableau de bord SAHEL SPIDER" loading="lazy"></a><figcaption><strong>SAHEL SPIDER</strong><span>Reconnaissance autorisée · démonstration étiquetée</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/sahel-moon.webp"><img src="assets/screenshots/sahel-moon.webp" alt="Tableau de bord SAHEL MOON" loading="lazy"></a><figcaption><strong>SAHEL MOON</strong><span>Audit web par agents · démonstration étiquetée</span></figcaption></figure>
+        <figure class="shot-card reveal"><a href="assets/screenshots/netmap.webp"><img src="assets/screenshots/netmap.webp" alt="Topologie réseau réelle dans Netmap" loading="lazy"></a><figcaption><strong>Netmap</strong><span>Capture réelle du réseau local · 13 décembre 2026</span></figcaption></figure>
       </div>
     </section>
 
@@ -475,7 +560,7 @@ def home():
       <div class="section-heading">
         <p class="eyebrow">// ARSENAL + RÉFÉRENCES PRO</p>
         <h2>Les meilleurs outils, sans les présenter faussement comme maîtrisés</h2>
-        <p>Arsenal réellement utilisé, plus une sélection professionnelle de référence : Velociraptor, Wazuh, Zeek, Suricata, Sigma, YARA, Volatility, Autopsy, Nuclei, ffuf, BloodHound et Atomic Red Team.</p>
+        <p>Arsenal réellement utilisé, plus une sélection professionnelle de référence : Velociraptor, Wazuh, Zeek, Suricata, Sigma, YARA, Volatility, Autopsy, Nuclei, ffuf, BloodHound, Atomic Red Team, Lynis, osquery, Hayabusa, Trivy, Semgrep, TruffleHog, Amass, Prowler, Certipy, Falco, DFIR-IRIS et CALDERA.</p>
       </div>
       <div class="arsenal-grid">{arsenal}</div>
     </section>
@@ -525,7 +610,7 @@ def tools_page():
     <section class="page-hero">
       <p class="eyebrow">// ARSENAL NACF</p>
       <h1>Outils, fonctionnalités<br>et installation</h1>
-      <p>33 outils détaillés : 9 créations NACF, 9 outils actifs utilisés, 12 références professionnelles recommandées et 3 outils en évaluation. Chaque fiche indique ce que l’outil fait, comment l’installer ou le lancer, et ce qu’il ne faut pas en attendre.</p>
+      <p>45 outils détaillés : 9 créations NACF, 9 outils actifs utilisés, 24 références professionnelles recommandées et 3 outils en évaluation. Chaque fiche indique ce que l’outil fait, comment l’installer ou le lancer, et ce qu’il ne faut pas en attendre.</p>
       <div class="tool-toolbar">
         <label class="search-box">
           <span>Rechercher un outil</span>
@@ -576,7 +661,7 @@ def legal_page():
 def not_found():
     body = """
     <section class="page-hero narrow center">
-      <img class="not-found-emblem" src="assets/nacf-emblem.jpg" alt="">
+      <img class="not-found-emblem" src="assets/nacf-emblem.webp" alt="">
       <p class="eyebrow">// ERREUR 404</p>
       <h1>Page introuvable</h1>
       <p>Cette page n’existe pas ou a été déplacée.</p>
@@ -594,7 +679,7 @@ def readme():
 
 <p align="center">
   <a href="https://life-is-nothing.github.io/NACF/"><img alt="Site NACF" src="https://img.shields.io/badge/Site-NACF-ff7a1a?style=for-the-badge"></a>
-  <a href="https://life-is-nothing.github.io/NACF/tools/"><img alt="33 outils" src="https://img.shields.io/badge/Outils-33_fiches-16a34a?style=for-the-badge"></a>
+  <a href="https://life-is-nothing.github.io/NACF/tools/"><img alt="45 outils" src="https://img.shields.io/badge/Outils-45_fiches-16a34a?style=for-the-badge"></a>
   <a href="https://github.com/Life-Is-Nothing/ANON227/releases/tag/v1.3.8"><img alt="ANON227" src="https://img.shields.io/badge/ANON227-v1.3.8-7c3aed?style=for-the-badge"></a>
   <img alt="Français" src="https://img.shields.io/badge/Langue-Fran%C3%A7ais-0ea5e9?style=for-the-badge">
 </p>
@@ -617,15 +702,17 @@ d’usage autorisé.
   SAHEL SPIDER, SAHEL MOON, CyberSens et Netmap.
 - **9 outils actifs utilisés** — Burp Suite, Nmap, Wireshark, Tor, Cowrie, UFW,
   Fail2Ban, OpenCode et Agentic Bug Hunter.
-- **12 références professionnelles** — Velociraptor, Wazuh, Zeek, Suricata,
-  Sigma, YARA, Volatility 3, Autopsy, Nuclei, ffuf, BloodHound et Atomic Red Team.
+- **24 références professionnelles** — Velociraptor, Wazuh, Zeek, Suricata,
+  Sigma, YARA, Volatility 3, Autopsy, Nuclei, ffuf, BloodHound, Atomic Red Team,
+  Lynis, osquery, Hayabusa, Trivy, Semgrep, TruffleHog, OWASP Amass, Prowler,
+  Certipy, Falco, DFIR-IRIS et Apache CALDERA.
 - **3 outils en évaluation** — présentés honnêtement comme veille, pas comme maîtrise.
 
 ## Interfaces
 
 | ANON227 | SAHEL SOC | Netmap |
 |---|---|---|
-| ![ANON227](assets/screenshots/anon227.jpg) | ![SAHEL SOC](assets/screenshots/sahel-soc.jpg) | ![Netmap](assets/screenshots/netmap.jpg) |
+| ![ANON227](assets/screenshots/anon227.webp) | ![SAHEL SOC](assets/screenshots/sahel-soc.webp) | ![Netmap](assets/screenshots/netmap.webp) |
 
 Les captures contenant des données de démonstration ou de test sont étiquetées
 comme telles sur le site. Aucune donnée client sensible n’est publiée.

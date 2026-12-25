@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://life-is-nothing.github.io/NACF/"><img alt="Site NACF" src="https://img.shields.io/badge/Site-NACF-ff7a1a?style=for-the-badge"></a>
-  <a href="https://life-is-nothing.github.io/NACF/tools/"><img alt="33 outils" src="https://img.shields.io/badge/Outils-33_fiches-16a34a?style=for-the-badge"></a>
+  <a href="https://life-is-nothing.github.io/NACF/tools/"><img alt="45 outils" src="https://img.shields.io/badge/Outils-45_fiches-16a34a?style=for-the-badge"></a>
   <a href="https://github.com/Life-Is-Nothing/ANON227/releases/tag/v1.3.8"><img alt="ANON227" src="https://img.shields.io/badge/ANON227-v1.3.8-7c3aed?style=for-the-badge"></a>
   <img alt="Français" src="https://img.shields.io/badge/Langue-Fran%C3%A7ais-0ea5e9?style=for-the-badge">
 </p>
@@ -29,15 +29,17 @@ d’usage autorisé.
   SAHEL SPIDER, SAHEL MOON, CyberSens et Netmap.
 - **9 outils actifs utilisés** — Burp Suite, Nmap, Wireshark, Tor, Cowrie, UFW,
   Fail2Ban, OpenCode et Agentic Bug Hunter.
-- **12 références professionnelles** — Velociraptor, Wazuh, Zeek, Suricata,
-  Sigma, YARA, Volatility 3, Autopsy, Nuclei, ffuf, BloodHound et Atomic Red Team.
+- **24 références professionnelles** — Velociraptor, Wazuh, Zeek, Suricata,
+  Sigma, YARA, Volatility 3, Autopsy, Nuclei, ffuf, BloodHound, Atomic Red Team,
+  Lynis, osquery, Hayabusa, Trivy, Semgrep, TruffleHog, OWASP Amass, Prowler,
+  Certipy, Falco, DFIR-IRIS et Apache CALDERA.
 - **3 outils en évaluation** — présentés honnêtement comme veille, pas comme maîtrise.
 
 ## Interfaces
 
 | ANON227 | SAHEL SOC | Netmap |
 |---|---|---|
-| ![ANON227](assets/screenshots/anon227.jpg) | ![SAHEL SOC](assets/screenshots/sahel-soc.jpg) | ![Netmap](assets/screenshots/netmap.jpg) |
+| ![ANON227](assets/screenshots/anon227.webp) | ![SAHEL SOC](assets/screenshots/sahel-soc.webp) | ![Netmap](assets/screenshots/netmap.webp) |
 
 Les captures contenant des données de démonstration ou de test sont étiquetées
 comme telles sur le site. Aucune donnée client sensible n’est publiée.

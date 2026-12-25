@@ -18,8 +18,8 @@
   <meta name="twitter:description" content="Arsenal NACF détaillé : créations, outils utilisés, fonctionnalités, plateformes, installation et limites.">
   <meta name="twitter:image" content="https://life-is-nothing.github.io/NACF/assets/og-nacf.jpg">
   <link rel="canonical" href="https://life-is-nothing.github.io/NACF/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NACF — Niger Anonymous Cyber Force","url":"https://life-is-nothing.github.io/NACF/","logo":"https://life-is-nothing.github.io/NACF/assets/nacf-emblem.jpg","sameAs":["https://github.com/Life-Is-Nothing","https://t.me/LifIsNothing"]}</script>
-  <link rel="icon" href="../assets/nacf-emblem.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NACF — Niger Anonymous Cyber Force","url":"https://life-is-nothing.github.io/NACF/","logo":"https://life-is-nothing.github.io/NACF/assets/nacf-emblem.webp","sameAs":["https://github.com/Life-Is-Nothing","https://t.me/LifIsNothing"]}</script>
+  <link rel="icon" href="../assets/nacf-emblem.webp">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/app.js" defer></script>
 </head>
@@ -32,7 +32,7 @@
   
 <header class="site-header">
   <a class="brand" href="../index.html" aria-label="NACF — accueil">
-    <img src="../assets/nacf-emblem.jpg" alt="" width="46" height="46">
+    <img src="../assets/nacf-emblem.webp" alt="" width="46" height="46">
     <span><strong>NACF</strong><small>Niger Anonymous Cyber Force</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -52,7 +52,7 @@
     <section class="page-hero">
       <p class="eyebrow">// ARSENAL NACF</p>
       <h1>Outils, fonctionnalités<br>et installation</h1>
-      <p>33 outils détaillés : 9 créations NACF, 9 outils actifs utilisés, 12 références professionnelles recommandées et 3 outils en évaluation. Chaque fiche indique ce que l’outil fait, comment l’installer ou le lancer, et ce qu’il ne faut pas en attendre.</p>
+      <p>45 outils détaillés : 9 créations NACF, 9 outils actifs utilisés, 24 références professionnelles recommandées et 3 outils en évaluation. Chaque fiche indique ce que l’outil fait, comment l’installer ou le lancer, et ce qu’il ne faut pas en attendre.</p>
       <div class="tool-toolbar">
         <label class="search-box">
           <span>Rechercher un outil</span>
@@ -1016,6 +1016,357 @@ ffuf -V</code></pre>
             <h4>Limites et cadre</h4>
             <p class="limit">Certains tests modifient le système ou simulent des actions malveillantes. Snapshot, isolation et autorisation obligatoires.</p>
             <div class="tool-links"><a class="button button-primary" href="https://github.com/redcanaryco/atomic-red-team" target="_blank" rel="noopener">Dépôt officiel</a><a class="button button-ghost" href="https://atomicredteam.io/" target="_blank" rel="noopener">Documentation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="lynis" data-group="reference" data-search="lynis durcissement audit de sécurité et de conformité linux, macos et unix sans agent : ssh, noyau, services, permissions et durcissement. audit système sans agent contrôles ssh et noyau permissions et services indice de durcissement conseils de correction">
+      <div class="tool-monogram" aria-hidden="true">L</div>
+      <div class="tool-top">
+        <span class="category">Durcissement</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>Lynis <small>Audit Linux</small></h3>
+      <p>Audit de sécurité et de conformité Linux, macOS et Unix sans agent : SSH, noyau, services, permissions et durcissement.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Audit système sans agent</li><li>Contrôles SSH et noyau</li><li>Permissions et services</li><li>Indice de durcissement</li><li>Conseils de correction</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, macOS, Unix · très léger</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>sudo apt update
+sudo apt install lynis
+sudo lynis audit system</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Ne corrige rien automatiquement. Lire chaque avertissement dans son contexte avant de modifier un serveur.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/CISOfy/lynis" target="_blank" rel="noopener">Dépôt officiel</a><a class="button button-ghost" href="https://cisofy.com/lynis/" target="_blank" rel="noopener">Documentation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="osquery" data-group="reference" data-search="osquery visibilité endpoint interroge un poste ou un serveur comme une base sql : processus, ports, utilisateurs, logiciels, connexions et persistance. requêtes sql système processus et ports ouverts utilisateurs et logiciels détection de persistance packs de requêtes planifiées">
+      <div class="tool-monogram" aria-hidden="true">O</div>
+      <div class="tool-top">
+        <span class="category">Visibilité endpoint</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>osquery <small>SQL endpoint</small></h3>
+      <p>Interroge un poste ou un serveur comme une base SQL : processus, ports, utilisateurs, logiciels, connexions et persistance.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Requêtes SQL système</li><li>Processus et ports ouverts</li><li>Utilisateurs et logiciels</li><li>Détection de persistance</li><li>Packs de requêtes planifiées</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS · léger à moyen</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Installer le paquet officiel osquery pour ton OS
+osqueryi
+SELECT pid, name, path FROM processes LIMIT 10;</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Ce n’est pas un EDR. Des requêtes trop fréquentes peuvent charger la machine ; tester les packs avant déploiement.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/osquery/osquery" target="_blank" rel="noopener">Dépôt officiel</a><a class="button button-ghost" href="https://osquery.readthedocs.io/" target="_blank" rel="noopener">Documentation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="hayabusa" data-group="reference" data-search="hayabusa dfir windows analyse rapide des journaux windows evtx avec règles sigma et génération de chronologies d’incident. analyse evtx rapide règles sigma intégrées timeline dfir sorties csv/json binaire rust léger">
+      <div class="tool-monogram" aria-hidden="true">H</div>
+      <div class="tool-top">
+        <span class="category">DFIR Windows</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>Hayabusa <small>EVTX + Sigma</small></h3>
+      <p>Analyse rapide des journaux Windows EVTX avec règles Sigma et génération de chronologies d’incident.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Analyse EVTX rapide</li><li>Règles Sigma intégrées</li><li>Timeline DFIR</li><li>Sorties CSV/JSON</li><li>Binaire Rust léger</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Windows, Linux, macOS · binaire léger</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Télécharger la release officielle Hayabusa
+hayabusa csv-timeline -d &lt;dossier-evtx&gt; -o timeline.csv</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">La qualité dépend des journaux collectés. Vérifier les conditions de licence avant redistribution ou intégration commerciale.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/Yamato-Security/hayabusa" target="_blank" rel="noopener">Dépôt officiel</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="trivy" data-group="reference" data-search="trivy conteneurs et dépendances scanner de vulnérabilités pour images docker, systèmes de fichiers, dépôts, dépendances, iac, kubernetes et sbom. images et conteneurs dépendances et cve secrets et mauvaises configurations iac et kubernetes génération sbom">
+      <div class="tool-monogram" aria-hidden="true">T</div>
+      <div class="tool-top">
+        <span class="category">Conteneurs et dépendances</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>Trivy <small>CVE + SBOM</small></h3>
+      <p>Scanner de vulnérabilités pour images Docker, systèmes de fichiers, dépôts, dépendances, IaC, Kubernetes et SBOM.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Images et conteneurs</li><li>Dépendances et CVE</li><li>Secrets et mauvaises configurations</li><li>IaC et Kubernetes</li><li>Génération SBOM</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS · CLI</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Installer Trivy depuis la documentation officielle
+trivy fs .
+trivy image &lt;image&gt;:&lt;tag&gt;</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">La base de vulnérabilités demande disque et mises à jour. Trier les CVE selon l’exposition réelle, pas seulement le score.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener">Dépôt officiel</a><a class="button button-ghost" href="https://trivy.dev/" target="_blank" rel="noopener">Documentation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="semgrep" data-group="reference" data-search="semgrep sécurité du code analyse statique rapide pour repérer les motifs dangereux dans le code avant publication ou livraison client. règles de sécurité lisibles nombreux langages analyse locale rapide intégration ci règles personnalisées">
+      <div class="tool-monogram" aria-hidden="true">S</div>
+      <div class="tool-top">
+        <span class="category">Sécurité du code</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>Semgrep <small>SAST</small></h3>
+      <p>Analyse statique rapide pour repérer les motifs dangereux dans le code avant publication ou livraison client.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Règles de sécurité lisibles</li><li>Nombreux langages</li><li>Analyse locale rapide</li><li>Intégration CI</li><li>Règles personnalisées</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS · Python/CLI</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>python3 -m pip install semgrep
+semgrep scan --config auto .</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">La Community Edition a des limites d’analyse inter-fichiers et les règles communautaires ont leur propre licence. Vérifier les faux positifs.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/semgrep/semgrep" target="_blank" rel="noopener">Dépôt officiel</a><a class="button button-ghost" href="https://semgrep.dev/docs/" target="_blank" rel="noopener">Documentation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="trufflehog" data-group="reference" data-search="trufflehog sécurité du code détecte les secrets oubliés dans git, les fichiers, les images et les stockages, avec classification des résultats. scan git et fichiers détection de clés et tokens classification des secrets vérification optionnelle sorties exploitables en ci">
+      <div class="tool-monogram" aria-hidden="true">T</div>
+      <div class="tool-top">
+        <span class="category">Sécurité du code</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>TruffleHog <small>Secrets</small></h3>
+      <p>Détecte les secrets oubliés dans Git, les fichiers, les images et les stockages, avec classification des résultats.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Scan Git et fichiers</li><li>Détection de clés et tokens</li><li>Classification des secrets</li><li>Vérification optionnelle</li><li>Sorties exploitables en CI</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS · CLI léger</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Installer la release officielle TruffleHog
+trufflehog git file://. --no-verification</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">La vérification active contacte les API des fournisseurs. Commencer sans vérification et ne jamais publier un secret trouvé : le révoquer.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/trufflesecurity/trufflehog" target="_blank" rel="noopener">Dépôt officiel</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="owasp-amass" data-group="reference" data-search="owasp amass osint défensif cartographie la surface d’attaque externe : domaines, sous-domaines, actifs et relations entre eux. énumération de sous-domaines cartographie d’actifs sources osint multiples relations dns et certificats suivi de surface exposée">
+      <div class="tool-monogram" aria-hidden="true">OA</div>
+      <div class="tool-top">
+        <span class="category">OSINT défensif</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>OWASP Amass <small>Surface d’attaque</small></h3>
+      <p>Cartographie la surface d’attaque externe : domaines, sous-domaines, actifs et relations entre eux.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Énumération de sous-domaines</li><li>Cartographie d’actifs</li><li>Sources OSINT multiples</li><li>Relations DNS et certificats</li><li>Suivi de surface exposée</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux, Windows, macOS · moyen</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Installer la release officielle OWASP Amass
+amass enum -passive -d exemple.ne</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Certaines sources demandent des clés API. La reconnaissance active exige une autorisation écrite et peut déclencher des alertes.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/owasp-amass/amass" target="_blank" rel="noopener">Dépôt officiel</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="prowler" data-group="reference" data-search="prowler cloud audit de posture et conformité cloud sur aws, azure, gcp, kubernetes et microsoft 365. contrôles cis et nist aws, azure et gcp kubernetes et microsoft 365 rapports de conformité cli ou tableau de bord">
+      <div class="tool-monogram" aria-hidden="true">P</div>
+      <div class="tool-top">
+        <span class="category">Cloud</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>Prowler <small>Cloud posture</small></h3>
+      <p>Audit de posture et conformité cloud sur AWS, Azure, GCP, Kubernetes et Microsoft 365.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Contrôles CIS et NIST</li><li>AWS, Azure et GCP</li><li>Kubernetes et Microsoft 365</li><li>Rapports de conformité</li><li>CLI ou tableau de bord</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>CLI légère · dashboard serveur plus lourd</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>python3 -m pip install prowler
+prowler aws --profile audit-readonly</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Utiliser uniquement des identifiants cloud en lecture seule. Le dashboard local est plus lourd que la CLI.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/prowler-cloud/prowler" target="_blank" rel="noopener">Dépôt officiel</a><a class="button button-ghost" href="https://docs.prowler.com/" target="_blank" rel="noopener">Documentation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="certipy" data-group="reference" data-search="certipy active directory audit des mauvaises configurations active directory certificate services et des chemins d’abus esc. énumération ad cs détection esc1 à esc17 analyse des modèles de certificats complément à bloodhound rapports d’audit">
+      <div class="tool-monogram" aria-hidden="true">C</div>
+      <div class="tool-top">
+        <span class="category">Active Directory</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>Certipy <small>AD CS</small></h3>
+      <p>Audit des mauvaises configurations Active Directory Certificate Services et des chemins d’abus ESC.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Énumération AD CS</li><li>Détection ESC1 à ESC17</li><li>Analyse des modèles de certificats</li><li>Complément à BloodHound</li><li>Rapports d’audit</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Linux/Windows · Python léger</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code>python3 -m pip install certipy-ad
+certipy find -u &lt;utilisateur&gt; -p &lt;mot-de-passe&gt; -dc-ip &lt;ip-dc&gt;</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Outil offensif et défensif : laboratoire ou audit Active Directory explicitement autorisé uniquement.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/ly4k/Certipy" target="_blank" rel="noopener">Dépôt officiel</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="falco" data-group="reference" data-search="falco conteneurs détection runtime linux, conteneurs et kubernetes via événements noyau et ebpf. shell dans un conteneur montages sensibles processus anormaux règles de détection alertes temps réel">
+      <div class="tool-monogram" aria-hidden="true">F</div>
+      <div class="tool-top">
+        <span class="category">Conteneurs</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>Falco <small>Runtime security</small></h3>
+      <p>Détection runtime Linux, conteneurs et Kubernetes via événements noyau et eBPF.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Shell dans un conteneur</li><li>Montages sensibles</li><li>Processus anormaux</li><li>Règles de détection</li><li>Alertes temps réel</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Serveur Linux/Kubernetes · privilèges requis</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Déployer Falco selon la documentation officielle
+# Tester d’abord sur un serveur de laboratoire</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Demande compatibilité noyau/eBPF, privilèges et réglage des règles pour limiter bruit et charge CPU. Pas un outil de poste quotidien.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/falcosecurity/falco" target="_blank" rel="noopener">Dépôt officiel</a><a class="button button-ghost" href="https://falco.org/docs/" target="_blank" rel="noopener">Documentation</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="dfir-iris" data-group="reference" data-search="dfir-iris réponse à incident gestion collaborative des cas d’incident : chronologie, ioc, preuves, tâches et rapports. dossiers d’incident chronologie partagée ioc et preuves tâches d’investigation rapports collaboratifs">
+      <div class="tool-monogram" aria-hidden="true">DI</div>
+      <div class="tool-top">
+        <span class="category">Réponse à incident</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>DFIR-IRIS <small>Case management</small></h3>
+      <p>Gestion collaborative des cas d’incident : chronologie, IOC, preuves, tâches et rapports.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Dossiers d’incident</li><li>Chronologie partagée</li><li>IOC et preuves</li><li>Tâches d’investigation</li><li>Rapports collaboratifs</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Serveur Docker · réseau privé</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Déployer DFIR-IRIS avec Docker Compose officiel
+# Héberger sur serveur privé avec sauvegardes</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Trop lourd pour un PC de 3,6 Go RAM en usage confortable. Sauvegardes, accès privé et vérification de version obligatoires.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/dfir-iris/iris-web" target="_blank" rel="noopener">Dépôt officiel</a></div>
+          </div>
+        </div>
+    </article>
+    <article class="tool-card reveal" id="apache-caldera" data-group="reference" data-search="apache caldera émulation d’adversaire émulation d’adversaire et exercices purple team scénarisés, cartographiés mitre att&amp;ck. opérations scénarisées techniques mitre att&amp;ck validation des détections exercices purple team rapports d’opération">
+      <div class="tool-monogram" aria-hidden="true">AC</div>
+      <div class="tool-top">
+        <span class="category">Émulation d’adversaire</span>
+        <span class="status status-service">Référence recommandée</span>
+      </div>
+      <h3>Apache CALDERA <small>Purple team</small></h3>
+      <p>Émulation d’adversaire et exercices purple team scénarisés, cartographiés MITRE ATT&amp;CK.</p>
+      
+        <div class="tool-detail">
+          <div>
+            <h4>Fonctionnalités</h4>
+            <ul class="feature-list"><li>Opérations scénarisées</li><li>Techniques MITRE ATT&amp;CK</li><li>Validation des détections</li><li>Exercices purple team</li><li>Rapports d’opération</li></ul>
+          </div>
+          <div>
+            <h4>Plateforme</h4>
+            <p>Laboratoire isolé · 8 Go RAM recommandés</p>
+            <h4>Installation / lancement</h4>
+            <div class="code-block">
+              <button class="copy-button" type="button">Copier</button>
+              <pre><code># Installer Apache CALDERA dans une VM de laboratoire isolée
+# Ne jamais exposer le serveur sur Internet</code></pre>
+            </div>
+            <h4>Limites et cadre</h4>
+            <p class="limit">Trop lourd pour le PC actuel et sensible : laboratoire isolé uniquement, jamais sur un réseau client sans cadre écrit très strict.</p>
+            <div class="tool-links"><a class="button button-primary" href="https://github.com/apache/caldera" target="_blank" rel="noopener">Dépôt officiel</a></div>
           </div>
         </div>
     </article></div>
